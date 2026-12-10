@@ -1,0 +1,172 @@
+{
+  "milestone": "NODE_2_HDC_BTEC_HYPERWORLD",
+  "elapsed_sec": 98.94,
+  "hdc_10240_capacity_scaling": [
+    {
+      "k_bundled_pairs": 1,
+      "candidate_pool_size": 101,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 0.7633
+    },
+    {
+      "k_bundled_pairs": 7,
+      "candidate_pool_size": 107,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 0.787
+    },
+    {
+      "k_bundled_pairs": 15,
+      "candidate_pool_size": 115,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 0.8264
+    },
+    {
+      "k_bundled_pairs": 25,
+      "candidate_pool_size": 125,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 0.9577
+    },
+    {
+      "k_bundled_pairs": 35,
+      "candidate_pool_size": 135,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 1.0603
+    },
+    {
+      "k_bundled_pairs": 49,
+      "candidate_pool_size": 149,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 1.1296
+    },
+    {
+      "k_bundled_pairs": 65,
+      "candidate_pool_size": 165,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 1.2699
+    },
+    {
+      "k_bundled_pairs": 85,
+      "candidate_pool_size": 185,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 1.4551
+    },
+    {
+      "k_bundled_pairs": 111,
+      "candidate_pool_size": 211,
+      "unbind_accuracy": 1.0,
+      "mean_unbind_latency_ms": 1.9858
+    }
+  ],
+  "btec_vs_fp32_mlp": [
+    {
+      "task": "order2_xor_16b",
+      "fixed_wire_btec_acc": 0.9971,
+      "routed_wire_btec_acc": 1.0,
+      "btec_torch_vm_exact": true,
+      "routed_btec_size_bytes": 1728,
+      "fp32_mlp_acc": 1.0,
+      "dnf_preview": "(~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3)"
+    },
+    {
+      "task": "order3_parity_16b",
+      "fixed_wire_btec_acc": 0.7451,
+      "routed_wire_btec_acc": 1.0,
+      "btec_torch_vm_exact": true,
+      "routed_btec_size_bytes": 1728,
+      "fp32_mlp_acc": 1.0,
+      "dnf_preview": "(~x0 & ~x1 & x2 & ~x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)"
+    },
+    {
+      "task": "order4_parity_16b",
+      "fixed_wire_btec_acc": 0.5947,
+      "routed_wire_btec_acc": 1.0,
+      "btec_torch_vm_exact": true,
+      "routed_btec_size_bytes": 1728,
+      "fp32_mlp_acc": 1.0,
+      "dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & ~x1 & x2 & ~x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & x3) | (x0 & x1 & x2 & ~x3)"
+    },
+    {
+      "task": "mux4_router_16b",
+      "fixed_wire_btec_acc": 0.9854,
+      "routed_wire_btec_acc": 1.0,
+      "btec_torch_vm_exact": true,
+      "routed_btec_size_bytes": 1728,
+      "fp32_mlp_acc": 1.0,
+      "dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & ~x3) | (x0 & x1 & ~x2 & x3)"
+    },
+    {
+      "task": "full_adder_carry2_16b",
+      "fixed_wire_btec_acc": 0.9824,
+      "routed_wire_btec_acc": 0.7979,
+      "btec_torch_vm_exact": true,
+      "routed_btec_size_bytes": 1728,
+      "fp32_mlp_acc": 1.0,
+      "dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & ~x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)"
+    }
+  ],
+  "nonabelian_hyperworld_audit": {
+    "rust_hw_verify_ok": true,
+    "rust_lines": [
+      "PASS  e7   0.156s  randomized benchmarking: 2P0 - 1 follows the depolarising decay f^(m+1) (float32 scan)",
+      "          f = 0.999167; max |measured - theory| over m <= 512 = 0.0054",
+      "PASS  e7   0.020s  float32 and float64 scans give the same survival curve",
+      "          max deviation 2.33e-6",
+      "PASS  e8   0.261s  Clifford+T epsilon-net sizes by word length (H, T, Tdg) equal the Python enumeration",
+      "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
+      "PASS  e8   0.073s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
+      "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
+      "",
+      "30 passed, 0 failed, 0.64s"
+    ],
+    "order_audit": {
+      "task": "Q8 left product; uniform exhaustive words; no training",
+      "python": "3.10.11",
+      "numpy": "2.2.6",
+      "rows": [
+        {
+          "length": 0,
+          "words": 1,
+          "clifford_correct": 1,
+          "xor_best_correct": 1,
+          "xor_quotient_correct": 1
+        },
+        {
+          "length": 1,
+          "words": 2,
+          "clifford_correct": 2,
+          "xor_best_correct": 2,
+          "xor_quotient_correct": 2
+        },
+        {
+          "length": 2,
+          "words": 4,
+          "clifford_correct": 4,
+          "xor_best_correct": 3,
+          "xor_quotient_correct": 4
+        },
+        {
+          "length": 4,
+          "words": 16,
+          "clifford_correct": 16,
+          "xor_best_correct": 10,
+          "xor_quotient_correct": 16
+        },
+        {
+          "length": 8,
+          "words": 256,
+          "clifford_correct": 256,
+          "xor_best_correct": 136,
+          "xor_quotient_correct": 256
+        },
+        {
+          "length": 12,
+          "words": 4096,
+          "clifford_correct": 4096,
+          "xor_best_correct": 2080,
+          "xor_quotient_correct": 4096
+        }
+      ]
+    }
+  },
+  "figure": "D:\\manhua\\das-vital-agi\\paper\\figures\\node2_hdc_and_btec_coevolution.pdf"
+}

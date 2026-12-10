@@ -26,13 +26,26 @@ def _ensure_btec_import(workspace_root: Path) -> Any:
 
 
 class DifferentiableGateCircuit(nn.Module):
-    """Multi-layer differentiable 16-Boolean-gate network with 100% hard collapse to `.btec` v2."""
+    """Multi-layer differentiable 16-Boolean-gate network with 100% hard collapse to `.btec` v2.
+    Supports both Petersen fixed-wire topology (`learnable_wires=False`) and our new
+    DAS Learnable Wire-Address Routing (`learnable_wires=True`), which compiles to the
+    exact same zero-float 64-bit `.btec` v2 SSA microcode with zero runtime overhead!
+    """
 
-    def __init__(self, input_bits: int, hidden_gates: list[int], classes: int, group: int, seed: int = 42) -> None:
+    def __init__(
+        self,
+        input_bits: int,
+        hidden_gates: list[int],
+        classes: int,
+        group: int,
+        seed: int = 42,
+        learnable_wires: bool = True,
+    ) -> None:
         super().__init__()
         self.input_bits = input_bits
         self.classes = classes
         self.group = group
+        self.learnable_wires = learnable_wires
         gen = torch.Generator().manual_seed(seed)
 
         # 16 two-input Boolean operators: f(a,b) = k0 + k1*a + k2*b + k3*a*b
@@ -79,17 +92,40 @@ class DifferentiableGateCircuit(nn.Module):
                 b = perm2[:n_out].clone()
             self.register_buffer(f"a_{layer_i}", a)
             self.register_buffer(f"b_{layer_i}", b)
+            if self.learnable_wires:
+                wa = torch.randn(n_out, n_in, generator=gen) * 0.15
+                wb = torch.randn(n_out, n_in, generator=gen) * 0.15
+                wa[torch.arange(n_out), a] += 1.0
+                wb[torch.arange(n_out), b] += 1.0
+                self.register_parameter(f"wire_a_{layer_i}", nn.Parameter(wa))
+                self.register_parameter(f"wire_b_{layer_i}", nn.Parameter(wb))
             w = torch.randn(n_out, 16, generator=gen) * 0.35
             w[:, 3] += 0.4
             w[:, 6] += 0.4
             self.logits.append(nn.Parameter(w))
         self.num_layers = len(dims) - 1
 
+    def _select_wires(self, h: torch.Tensor, layer_i: int, hard: bool, temp: float, ste: bool) -> tuple[torch.Tensor, torch.Tensor]:
+        if not self.learnable_wires:
+            a_idx = getattr(self, f"a_{layer_i}")
+            b_idx = getattr(self, f"b_{layer_i}")
+            return h[:, a_idx], h[:, b_idx]
+        wa = getattr(self, f"wire_a_{layer_i}")
+        wb = getattr(self, f"wire_b_{layer_i}")
+        if hard:
+            return h[:, wa.argmax(dim=-1)], h[:, wb.argmax(dim=-1)]
+        pa = torch.softmax(wa / max(temp, 0.15), dim=-1)
+        pb = torch.softmax(wb / max(temp, 0.15), dim=-1)
+        if ste:
+            ha_oh = F.one_hot(pa.argmax(dim=-1), num_classes=wa.shape[-1]).to(pa.dtype)
+            hb_oh = F.one_hot(pb.argmax(dim=-1), num_classes=wb.shape[-1]).to(pb.dtype)
+            pa = pa + (ha_oh - pa).detach()
+            pb = pb + (hb_oh - pb).detach()
+        return h @ pa.T, h @ pb.T
+
     def forward(self, x: torch.Tensor, hard: bool = False, temp: float = 1.0, ste: bool = False) -> torch.Tensor:
         h = x
         for i in range(self.num_layers):
-            a_idx = getattr(self, f"a_{i}")
-            b_idx = getattr(self, f"b_{i}")
             w = self.logits[i]
             if hard:
                 k = self.coef[w.argmax(dim=-1)]
@@ -100,20 +136,23 @@ class DifferentiableGateCircuit(nn.Module):
                     hard_oh = F.one_hot(hard_idx, num_classes=16).to(probs.dtype)
                     probs = probs + (hard_oh - probs).detach()
                 k = probs @ self.coef
-            ha = h[:, a_idx]
-            hb = h[:, b_idx]
+            ha, hb = self._select_wires(h, i, hard=hard, temp=temp, ste=ste)
             h = k[:, 0] + k[:, 1] * ha + k[:, 2] * hb + k[:, 3] * ha * hb
         # Group sum readout -> (batch, classes)
         return h.view(x.shape[0], self.classes, self.group).sum(dim=-1)
 
     def export_btec_program(self, btecfmt: Any, difflogic: Any, schema: str = "vital_logic") -> Any:
-        """Collapse 100% hard (`argmax`) to an exact float-free `.btec` v2 SSA microcode `Program`."""
+        """Collapse 100% hard (`argmax` wires & `argmax` gates) to an exact float-free `.btec` v2 SSA `Program`."""
         scal_rows = []
         offset = 0
         prev_dim = self.input_bits
         for i in range(self.num_layers):
-            a_idx = getattr(self, f"a_{i}").detach().cpu().numpy()
-            b_idx = getattr(self, f"b_{i}").detach().cpu().numpy()
+            if self.learnable_wires:
+                a_idx = getattr(self, f"wire_a_{i}").detach().argmax(dim=-1).cpu().numpy()
+                b_idx = getattr(self, f"wire_b_{i}").detach().argmax(dim=-1).cpu().numpy()
+            else:
+                a_idx = getattr(self, f"a_{i}").detach().cpu().numpy()
+                b_idx = getattr(self, f"b_{i}").detach().cpu().numpy()
             gate_ids = self.logits[i].detach().argmax(dim=-1).cpu().numpy()
             for g, ia, ib in zip(gate_ids, a_idx, b_idx):
                 lut8 = int(difflogic.LUT8[int(g)])
@@ -184,6 +223,7 @@ class BTECCircuitEvolutionLab:
         group: int = 16,
         steps: int = 700,
         device: str | None = None,
+        learnable_wires: bool = True,
     ) -> dict[str, Any]:
         """Train differentiable Boolean gates, hard-collapse to `.btec`, verify 0-float bit-exactness!"""
         dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -198,6 +238,7 @@ class BTECCircuitEvolutionLab:
             classes=2,
             group=group,
             seed=137,
+            learnable_wires=learnable_wires,
         ).to(dev)
         opt = torch.optim.AdamW(net.parameters(), lr=0.05, weight_decay=1e-4)
         tx = torch.tensor(train_x, dtype=torch.float32, device=dev)

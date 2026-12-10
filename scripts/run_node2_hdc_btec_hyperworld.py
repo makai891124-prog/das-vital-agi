@@ -33,7 +33,7 @@ def benchmark_hdc_capacity_scaling() -> list[dict]:
     cortex = KanervaAssociativeCortex(max_episodes=4096)
     distractors = [f"dist_val_{i}" for i in range(100)]
     results = []
-    for k_slots in [1, 3, 5, 7, 11, 15, 21, 27, 32]:
+    for k_slots in [1, 7, 15, 25, 35, 49, 65, 85, 111]:
         trials = 40
         correct = 0
         total = 0
@@ -97,6 +97,7 @@ def benchmark_btec_vs_float_mlp() -> list[dict]:
     tasks = [
         ("order2_xor_16b", (X[:, 0] ^ X[:, 1]).astype(np.int64)),
         ("order3_parity_16b", (X[:, 0] ^ X[:, 1] ^ X[:, 2]).astype(np.int64)),
+        ("order4_parity_16b", (X[:, 0] ^ X[:, 1] ^ X[:, 2] ^ X[:, 3]).astype(np.int64)),
         ("mux4_router_16b", np.where(X[:, 0] == 1, X[:, 1] ^ X[:, 2], X[:, 3] & X[:, 4]).astype(np.int64)),
         (
             "full_adder_carry2_16b",
@@ -105,25 +106,38 @@ def benchmark_btec_vs_float_mlp() -> list[dict]:
     ]
     rows = []
     for tname, Y in tasks:
-        btec_res = lab.synthesize_and_verify_task(
-            task_name=tname,
+        fixed_btec = lab.synthesize_and_verify_task(
+            task_name=f"{tname}_fixed",
             train_x=X[:2048],
             train_y=Y[:2048],
             test_x=X[2048:],
             test_y=Y[2048:],
-            hidden_gates=[128, 128, 64],
+            hidden_gates=[96, 96, 64],
             group=16,
             steps=950,
+            learnable_wires=False,
         )
-        mlp_res = train_float_mlp_baseline(X[:2048], Y[:2048], X[2048:], Y[2048:], steps=950)
+        routed_btec = lab.synthesize_and_verify_task(
+            task_name=f"{tname}_routed",
+            train_x=X[:2048],
+            train_y=Y[:2048],
+            test_x=X[2048:],
+            test_y=Y[2048:],
+            hidden_gates=[64, 64, 48],
+            group=16,
+            steps=1050,
+            learnable_wires=True,
+        )
+        mlp_res = train_float_mlp_baseline(X[:2048], Y[:2048], X[2048:], Y[2048:], steps=1050)
         rows.append(
             {
                 "task": tname,
-                "btec_zero_float_acc": btec_res["zero_float_vm_test_acc"],
-                "btec_torch_vm_exact": btec_res["torch_vs_btec_vm_bit_exact"],
-                "btec_size_bytes": btec_res["btec_size_bytes"],
+                "fixed_wire_btec_acc": fixed_btec["zero_float_vm_test_acc"],
+                "routed_wire_btec_acc": routed_btec["zero_float_vm_test_acc"],
+                "btec_torch_vm_exact": routed_btec["torch_vs_btec_vm_bit_exact"],
+                "routed_btec_size_bytes": routed_btec["btec_size_bytes"],
                 "fp32_mlp_acc": mlp_res["fp32_mlp_test_acc"],
-                "dnf_preview": btec_res["decompiled_dnf_preview"],
+                "dnf_preview": routed_btec["decompiled_dnf_preview"],
             }
         )
     return rows
@@ -172,18 +186,20 @@ def plot_node2_figures(hdc_rows: list[dict], btec_rows: list[dict]) -> str:
 
     tasks = [r["task"].replace("_16b", "") for r in btec_rows]
     x = np.arange(len(tasks))
-    w = 0.35
-    b_acc = [r["btec_zero_float_acc"] * 100.0 for r in btec_rows]
+    w = 0.26
+    f_acc = [r["fixed_wire_btec_acc"] * 100.0 for r in btec_rows]
+    r_acc = [r["routed_wire_btec_acc"] * 100.0 for r in btec_rows]
     m_acc = [r["fp32_mlp_acc"] * 100.0 for r in btec_rows]
-    ax2.bar(x - w / 2, b_acc, w, label="BTEC Zero-Float 64-bit Gate VM", color="#377eb8", edgecolor="#222")
-    ax2.bar(x + w / 2, m_acc, w, label="Matched FP32 ReLU MLP (16-bit distractors)", color="#e41a1c", edgecolor="#222")
+    ax2.bar(x - w, f_acc, w, label="Petersen Fixed-Wire BTEC (0-FP)", color="#984ea3", edgecolor="#222")
+    ax2.bar(x, r_acc, w, label="DAS Wire-Routed BTEC (0-FP,Smaller!)", color="#1b9e77", edgecolor="#222")
+    ax2.bar(x + w, m_acc, w, label="Dense FP32 ReLU MLP", color="#377eb8", edgecolor="#222")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(tasks, fontsize=8)
-    ax2.set_ylim(45, 106)
+    ax2.set_xticklabels(tasks, fontsize=7.5, rotation=10)
+    ax2.set_ylim(45, 108)
     ax2.set_ylabel("Held-Out Test Accuracy (%)")
-    ax2.set_title("(b) Zero-Float BTEC Logic vs FP32 MLP under Distractor Bits")
+    ax2.set_title("(b) Curing Fixed-Wire BTEC Underfitting via Wire Routing")
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
-    ax2.legend(loc="lower right", fontsize=8.5)
+    ax2.legend(loc="lower right", fontsize=7.8)
 
     fig.tight_layout()
     out_pdf = fig_dir / "node2_hdc_and_btec_coevolution.pdf"

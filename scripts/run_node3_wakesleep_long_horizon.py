@@ -4,6 +4,7 @@ Static Frozen Backbone vs Eternal-Wake Naive Continual Plasticity (No Sleep / No
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import json
 import math
@@ -30,13 +31,17 @@ from das_vital.hdc_associative_cortex import KanervaAssociativeCortex
 from das_vital.wake_sleep_consolidation import WakeSleepTernaryConsolidator
 
 
-def run_ablation_study(n_days: int = 10) -> dict:
+def run_ablation_study(n_days: int = 32, warmup_steps: int = 420, sleep_steps: int = 90) -> dict:
     t0 = time.perf_counter()
     hdc = KanervaAssociativeCortex(max_episodes=4096)
     state_dir = REPO_ROOT / "runtime_state" / "node3_ablation"
+    if state_dir.exists():
+        for f in state_dir.iterdir():
+            if f.is_file():
+                f.unlink()
     state_dir.mkdir(parents=True, exist_ok=True)
 
-    # Initialize & warm up a shared initial Symplectic 1.58-Bit Ternary backbone (140 warmup steps)
+    # Initialize & warm up a shared initial Symplectic 1.58-Bit Ternary backbone
     vital = WakeSleepTernaryConsolidator(
         WORKSPACE_ROOT,
         state_dir,
@@ -45,7 +50,7 @@ def run_ablation_study(n_days: int = 10) -> dict:
         batch_size=16,
         homeostatic_fast_budget=10.0,
     )
-    boot = vital.bootstrap_foundation_if_needed(warmup_steps=140)
+    boot = vital.bootstrap_foundation_if_needed(warmup_steps=warmup_steps)
     base_init_state = copy.deepcopy(vital.model.state_dict())
 
     # Clone identical starting model for Regime B (Eternal-Wake Naive Continual Plasticity, no Sleep SWR)
@@ -77,11 +82,11 @@ def run_ablation_study(n_days: int = 10) -> dict:
         vital.recalibrate_anchor_subspace()
 
         # --- Regime C: Biological Wake (1D Lévy Orthogonal TTT) + Sleep (SWR Ternary Replay + Tononi SHY) ---
-        ws = vital.run_wake_sleep_cycle(domain_offset_seed=day * 17, sleep_replay_steps=44)
+        ws = vital.run_wake_sleep_cycle(domain_offset_seed=day * 17, sleep_replay_steps=sleep_steps)
 
         # --- Regime B: Eternal-Wake Naive Continual Fine-Tuning (No Sleep SWR, No Homeostatic Down-scaling) ---
         naive_model.train()
-        for _ in range(18):
+        for _ in range(24):
             naive_opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(vital.device == "cuda")):
                 _, n_loss = naive_model(sup_x, sup_y, use_ttt=False)
@@ -125,6 +130,12 @@ def run_ablation_study(n_days: int = 10) -> dict:
                 "vital_post_sleep_fast_energy": ws["post_sleep_fast_weight_energy"],
             }
         )
+        # Incremental per-day checkpoint so live progress is always inspectable!
+        partial_path = REPO_ROOT / "runtime_state" / "node3_live_progress.json"
+        partial_path.write_text(
+            json.dumps({"completed_days": day, "total_days": n_days, "latest": days_trace[-1]}, indent=2),
+            encoding="utf-8",
+        )
 
     # Verify consolidated `.tensegrity` binary arena directly on Non-Von-Neumann Rust kernel!
     kernel_exe = WORKSPACE_ROOT / "das-tensegrity-os" / "rust_os_kernel" / "target" / "release" / "tensegrity-os-kernel.exe"
@@ -152,7 +163,7 @@ def run_ablation_study(n_days: int = 10) -> dict:
         "n_days": n_days,
         "days_trace": days_trace,
         "non_von_neumann_rust_verify": rust_verify,
-        "figure": fig_path,
+        "figure": "paper/figures/node3_wakesleep_swr_ablation.pdf",
         "elapsed_sec": round(time.perf_counter() - t0, 2),
     }
 
@@ -201,7 +212,12 @@ def plot_node3_figure(trace: list[dict], budget: float) -> str:
 
 
 if __name__ == "__main__":
-    rep = run_ablation_study(n_days=10)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=32)
+    ap.add_argument("--warmup", type=int, default=420)
+    ap.add_argument("--sleep-steps", type=int, default=90)
+    args = ap.parse_args()
+    rep = run_ablation_study(n_days=args.days, warmup_steps=args.warmup, sleep_steps=args.sleep_steps)
     out_json = REPO_ROOT / "results" / "node3_wakesleep_report.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
