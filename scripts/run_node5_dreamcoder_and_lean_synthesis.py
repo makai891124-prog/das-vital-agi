@@ -32,7 +32,7 @@ EXTRA_FRONTIER_CONJECTURES = [
         lean_theorem_name="vital_discovered_brahmagupta_two_square",
         lean_code="""
 theorem vital_discovered_brahmagupta_two_square (a b : Nat) :
-    (a + b) * (a + b) = a * a + 2 * a * b + b * b := by
+    (a + b) * (a + b) = a * a + 2 * (a * b) + b * b := by
   rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
   have hcomm : b * a = a * b := Nat.mul_comm b a
   omega
@@ -89,17 +89,7 @@ theorem vital_discovered_mux_idempotent (s x : Bool) :
         lean_code="""
 theorem vital_discovered_lattice_pool_conservation (a b : Nat) :
     max a b + min a b = a + b := by
-  have h : a ≤ b ∨ b < a := Nat.le_or_lt a b
-  cases h with
-  | inl hab =>
-      have hmax : max a b = b := Nat.max_eq_right hab
-      have hmin : min a b = a := Nat.min_eq_left hab
-      omega
-  | inr hba =>
-      have hle : b ≤ a := Nat.le_of_lt hba
-      have hmax : max a b = a := Nat.max_eq_left hle
-      have hmin : min a b = b := Nat.min_eq_right hle
-      omega
+  omega
 """,
     ),
 ]
@@ -227,7 +217,7 @@ def main() -> None:
         "elapsed_sec": round(time.perf_counter() - t0, 2),
         "dreamcoder_mdl_compression": mdl_res,
         "autonomous_lean4_discovery": discovery,
-        "figure": str(fig_path),
+        "figure": "paper/figures/node5_dreamcoder_and_lean_discovery.pdf",
     }
     out_json = REPO_ROOT / "results" / "node5_dreamcoder_lean_report.json"
     out_json.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

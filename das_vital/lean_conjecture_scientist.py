@@ -121,7 +121,9 @@ theorem vital_discovered_ternary_odd_symmetry (tau : Nat) (w : Int) :
       · omega
     · split
       · omega
-      · rfl
+      · split
+        · omega
+        · rfl
 """,
         ),
         CandidateConjecture(
@@ -148,7 +150,7 @@ theorem vital_discovered_sleep_contraction_bound (e g b : Nat) :
             lean_theorem_name="vital_discovered_int_polarization_identity",
             lean_code="""
 theorem vital_discovered_int_polarization_identity (a b : Int) :
-    (a + b) * (a + b) - (a - b) * (a - b) = 4 * a * b := by
+    (a + b) * (a + b) - (a - b) * (a - b) = 4 * (a * b) := by
   have h1 : (a + b) * (a + b) = a * a + a * b + b * a + b * b := by
     rw [Int.add_mul, Int.mul_add, Int.mul_add, ← Int.add_assoc]
   have h2 : (a - b) * (a - b) = a * a - a * b - b * a + b * b := by
