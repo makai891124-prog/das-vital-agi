@@ -1,0 +1,273 @@
+{
+  "organism": "DAS-Vital-AGI v1.0 (Autopoietic Local Digital Organism)",
+  "started_iso": "2026-12-11T03:27:02.578268+08:00",
+  "uptime_sec": 22.6,
+  "uptime_hours": 0.006,
+  "phase1_target_hours": 5.0,
+  "phase1_progress_pct": 0.13,
+  "current_active_goal": "NODE_0003_NONABELIAN_HYPERWORLD_COGNITION",
+  "hdc_episodes_stored": 1,
+  "metrics": {
+    "hdc_verification": {
+      "dimension_bits": 10240,
+      "exact_unbinding": true,
+      "exact_hamming_isometry": true,
+      "hamming_xy": 5105,
+      "exact_perm_distributivity": true,
+      "reversed_sequence_orthogonality_abs_sim": 0.00918,
+      "miller_7slot_unbind_accuracy": "7/7",
+      "all_passed": true
+    },
+    "btec_circuits_synthesized": 1,
+    "wake_sleep_cycles": 0,
+    "lean_theorems_discovered": 2,
+    "lean_conjectures_falsified": 1,
+    "failover_drills_passed": 0,
+    "nonabelian_rust_checks_passed": 0
+  },
+  "scheduler": {
+    "completed_node_count": 2,
+    "domain_visits": {
+      "HDC_BTEC_COEVOLUTION": 1,
+      "WAKESLEEP_SWR_CONSOLIDATION": 0,
+      "RESOURCE_FAILOVER_STRESS": 0,
+      "LEAN4_POPPERIAN_DISCOVERY": 1,
+      "NONABELIAN_HYPERWORLD_COGNITION": 0
+    },
+    "domain_uncertainty": {
+      "HDC_BTEC_COEVOLUTION": 898,
+      "WAKESLEEP_SWR_CONSOLIDATION": 1070,
+      "RESOURCE_FAILOVER_STRESS": 1040,
+      "LEAN4_POPPERIAN_DISCOVERY": 835,
+      "NONABELIAN_HYPERWORLD_COGNITION": 990
+    },
+    "domain_cost": {
+      "HDC_BTEC_COEVOLUTION": 10,
+      "WAKESLEEP_SWR_CONSOLIDATION": 15,
+      "RESOURCE_FAILOVER_STRESS": 14,
+      "LEAN4_POPPERIAN_DISCOVERY": 10,
+      "NONABELIAN_HYPERWORLD_COGNITION": 12
+    },
+    "next_queued_goal": {
+      "node_index": 3,
+      "goal_id": "NODE_0003_NONABELIAN_HYPERWORLD_COGNITION",
+      "domain": "NONABELIAN_HYPERWORLD_COGNITION",
+      "title": "[Cycle 1] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
+      "epistemic_uncertainty_int": 2090,
+      "levin_compute_cost_int": 12,
+      "required_workload_kind": "SYMBOLIC",
+      "params": {
+        "visit_round": 1,
+        "scheduled_at": 1796930845.1488805
+      }
+    },
+    "recent_completed": [
+      {
+        "node_index": 1,
+        "goal_id": "NODE_0001_LEAN4_POPPERIAN_DISCOVERY",
+        "domain": "LEAN4_POPPERIAN_DISCOVERY",
+        "title": "[Cycle 1] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
+        "priority_ratio": 180.909,
+        "completed_at": 1796930825.8416548,
+        "outcome_summary": {
+          "lean_discovery": {
+            "evaluated_in_batch": 3,
+            "total_proved": 2,
+            "total_falsified": 1,
+            "remaining_frontier": 5,
+            "results": [
+              {
+                "conjecture_id": "CONJ_HDC_01",
+                "domain": "Kanerva_HDC_Algebra",
+                "status": "PROVED_IN_ZERO_IMPORT_LEAN4",
+                "theorem_name": "vital_discovered_hdc_triple_cancellation",
+                "statement": "Triple XOR cyclic cancellation: (a ⊕ b) ⊕ (b ⊕ c) = a ⊕ c on (ℤ₂)^D",
+                "axiom_audit": "'DASVitalDiscovered.vital_discovered_hdc_triple_cancellation' does not depend on any axioms"
+              },
+              {
+                "conjecture_id": "CONJ_TRAP_01",
+                "domain": "Kanerva_HDC_Algebra",
+                "status": "FALSIFIED_BY_COUNTEREXAMPLE",
+                "statement": "[Trap Hypothesis] Majority-3 bundling distributes over XOR binding: maj(a,b,c) ⊕ k == maj(a⊕k, b, c)",
+                "counterexample_abc": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "conjecture_id": "CONJ_HDC_02",
+                "domain": "Kanerva_HDC_Algebra",
+                "status": "PROVED_IN_ZERO_IMPORT_LEAN4",
+                "theorem_name": "vital_discovered_majority3_xor_equivariance",
+                "statement": "Majority-3 equivariance under simultaneous key binding: maj(a⊕k, b⊕k, c⊕k) = maj(a, b, c) ⊕ k",
+                "axiom_audit": "'DASVitalDiscovered.vital_discovered_majority3_xor_equivariance' does not depend on any axioms"
+              }
+            ],
+            "elapsed_sec": 1.55
+          },
+          "epistemic_surprise_bonus": 130,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 1.59
+        },
+        "next_scheduled_goal_id": "NODE_0002_HDC_BTEC_COEVOLUTION"
+      },
+      {
+        "node_index": 2,
+        "goal_id": "NODE_0002_HDC_BTEC_COEVOLUTION",
+        "domain": "HDC_BTEC_COEVOLUTION",
+        "title": "[Cycle 1] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+        "priority_ratio": 177.083,
+        "completed_at": 1796930845.1488805,
+        "outcome_summary": {
+          "btec_result": {
+            "task_name": "das_order2_xor_r1",
+            "device": "cuda",
+            "input_bits": 16,
+            "n_frames_64bit": 224,
+            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order2_xor_r1.btec",
+            "btec_size_bytes": 1856,
+            "soft_test_acc": 0.8613,
+            "hard_collapsed_test_acc": 0.8184,
+            "zero_float_vm_test_acc": 0.8184,
+            "torch_vs_btec_vm_bit_exact": true,
+            "gate_histogram": {
+              "XOR": 45,
+              "A_AND_NOT_B": 10,
+              "A": 29,
+              "NOT_A_OR_B": 14,
+              "XNOR": 19,
+              "OR": 16,
+              "NOT_A": 8,
+              "NAND": 13,
+              "NOT_A_AND_B": 16,
+              "AND": 9,
+              "NOR": 4,
+              "NOT_B": 7,
+              "B": 14,
+              "FALSE": 7,
+              "A_OR_NOT_B": 10,
+              "TRUE": 3
+            },
+            "decompiled_dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & x1 & x2 & x3)",
+            "elapsed_sec": 3.134
+          },
+          "hdc_episode_id": 1,
+          "hdc_recall_latency_ms": 0.0402,
+          "hdc_top1_similarity": 0.35977,
+          "epistemic_surprise_bonus": 160,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 3.2
+        },
+        "next_scheduled_goal_id": "NODE_0003_NONABELIAN_HYPERWORLD_COGNITION"
+      }
+    ]
+  },
+  "resource_governor": {
+    "hardware": {
+      "timestamp": 1796930845.1488805,
+      "cpu_threads": 24,
+      "ram_total_gib": 31.64,
+      "ram_free_gib": 20.24,
+      "commit_free_gib": 14.95,
+      "gpu_vram_total_mib": 16376.0,
+      "gpu_vram_used_mib": 3244.0,
+      "gpu_vram_free_mib": 12818.0,
+      "gpu_temp_c": 37.0,
+      "gpu_power_w": 43.67,
+      "gpu_util_pct": 31.0,
+      "free_disk_gib": {
+        "C": 620.93,
+        "D": 3131.94,
+        "E": 10662.51
+      },
+      "qwen4_35b_live": false,
+      "sage_7b_live": false
+    },
+    "vram_safety_cap_mib": 15400,
+    "tiers": {
+      "T1_QWEN4_35B": {
+        "tier_id": "T1_QWEN4_35B",
+        "name": "Qwen4-35B-A3B-FP8 (56.07 GiB + Rank-32 TTT :8789)",
+        "status": "STANDBY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 45,
+        "failover_target": "T2_SAGES_7B",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T2_SAGES_7B": {
+        "tier_id": "T2_SAGES_7B",
+        "name": "Multi-Sage 7B GGUF Council (Coder-7B / DeepSeek-R1-7B :8788 CUDA/CPU)",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 8,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T3_LOCAL_CUDA": {
+        "tier_id": "T3_LOCAL_CUDA",
+        "name": "RTX 4070 Ti SUPER BF16 Symplectic Wake-Sleep & BTEC Synth",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 45,
+        "failover_target": "T4_COLAB_CLOUD",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T4_COLAB_CLOUD": {
+        "tier_id": "T4_COLAB_CLOUD",
+        "name": "Google Colab Pro+ Cloud GPU Cascade (2497.12 CCU)",
+        "status": "STANDBY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 1200,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T5_CPU_SYMBOLIC": {
+        "tier_id": "T5_CPU_SYMBOLIC",
+        "name": "24T CPU 10240-bit HDC + Rust Tensegrity Kernel + Lean 4.35 (Infinite Anchor)",
+        "status": "ACTIVE",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 0,
+        "failover_target": "T5_CPU_SYMBOLIC",
+        "activations": 3,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      },
+      "T6_OFFLINE_PUB": {
+        "tier_id": "T6_OFFLINE_PUB",
+        "name": "Offline Tectonic PDF + Resilient GitHub Milestone Sync",
+        "status": "READY",
+        "exhaustion_reason": "",
+        "cooldown_until_ts": 0.0,
+        "typical_cooldown_sec": 120,
+        "failover_target": "T6_OFFLINE_PUB",
+        "activations": 0,
+        "exhaustion_events": 0,
+        "last_throughput": 0.0
+      }
+    },
+    "recent_events": [],
+    "liveness_invariant_holds": true
+  }
+}

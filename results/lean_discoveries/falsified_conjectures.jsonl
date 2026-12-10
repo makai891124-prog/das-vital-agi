@@ -1,0 +1,2 @@
+{"conjecture_id": "CONJ_TRAP_01", "domain": "Kanerva_HDC_Algebra", "status": "FALSIFIED_BY_COUNTEREXAMPLE", "statement": "[Trap Hypothesis] Majority-3 bundling distributes over XOR binding: maj(a,b,c) ⊕ k == maj(a⊕k, b, c)", "counterexample_abc": [0, 0, 0]}
+{"conjecture_id": "CONJ_TRAP_01", "domain": "Kanerva_HDC_Algebra", "status": "FALSIFIED_BY_COUNTEREXAMPLE", "statement": "[Trap Hypothesis] Majority-3 bundling distributes over XOR binding: maj(a,b,c) ⊕ k == maj(a⊕k, b, c)", "counterexample_abc": [0, 0, 0]}
