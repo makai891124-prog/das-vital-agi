@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pt
+*.safetensors
+*.gguf
+*.u16
+*.log
+runtime_state/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
