@@ -1,0 +1,10 @@
+{
+  "task": "full_adder_carry2_16b",
+  "node2_simultaneous_ste_acc": 0.7979,
+  "progressive_wire_freeze_zero_float_acc": 1.0,
+  "torch_vs_btec_vm_exact": true,
+  "btec_size_bytes": 2752,
+  "n_frames_64bit": 336,
+  "dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & ~x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)",
+  "elapsed_sec": 10.605
+}
