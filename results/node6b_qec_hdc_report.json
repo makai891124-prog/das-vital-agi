@@ -1,0 +1,145 @@
+{
+  "milestone": "NODE_6B_QEC_HDC_SYNDROME_STABILIZATION",
+  "elapsed_sec": 10.25,
+  "hdc_attractor_cleanup": [
+    {
+      "horizon_steps": 1,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.9639,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 4,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.8632,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 8,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.7448,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 16,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.5567,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 24,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.4135,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 32,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.3087,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 48,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.1721,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 64,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 1.0,
+      "unstabilized_cosine_sim": 0.0958,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 96,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 0.8667,
+      "unstabilized_cosine_sim": 0.0308,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    },
+    {
+      "horizon_steps": 128,
+      "per_step_bit_flip_rate": 0.018,
+      "unstabilized_accuracy": 0.2333,
+      "unstabilized_cosine_sim": 0.0079,
+      "attractor_stabilized_accuracy": 1.0,
+      "attractor_stabilized_cosine_sim": 1.0
+    }
+  ],
+  "quaternionic_q8_syndrome_snapping": [
+    {
+      "horizon_gates": 1,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 1.0,
+      "unit_sphere_s3_only_acc": 1.0,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 8,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.995,
+      "unit_sphere_s3_only_acc": 0.995,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 16,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.94,
+      "unit_sphere_s3_only_acc": 0.94,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 32,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.685,
+      "unit_sphere_s3_only_acc": 0.685,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 64,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.46,
+      "unit_sphere_s3_only_acc": 0.46,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 128,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.305,
+      "unit_sphere_s3_only_acc": 0.305,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 192,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.175,
+      "unit_sphere_s3_only_acc": 0.175,
+      "discrete_syndrome_snap_acc": 1.0
+    },
+    {
+      "horizon_gates": 256,
+      "noise_sigma": 0.085,
+      "unnormalized_q8_acc": 0.175,
+      "unit_sphere_s3_only_acc": 0.175,
+      "discrete_syndrome_snap_acc": 1.0
+    }
+  ],
+  "figure": "paper/figures/node6b_qec_hdc_syndrome_stabilization.pdf"
+}

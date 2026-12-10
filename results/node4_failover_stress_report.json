@@ -1,0 +1,124 @@
+{
+  "milestone": "NODE_4_SIX_TIER_FAILOVER_STRESS",
+  "elapsed_sec": 98.02,
+  "tier1_56gib_probe": {
+    "launched": true,
+    "boot_sec": 2.71,
+    "vram_used_mib_during_56gib": 6362.0,
+    "completion": {
+      "ok": true,
+      "text": "In reversible symplectic layers (commonly known as **Symplectic Reversible Networks** or **SRNets**), the mathematical reason for achieving $O(1)$ activation memory (memory per layer, independent of depth) is that **the layer defines a bijective transformation where the input state serves as the exact inverse mapping for the output state, eliminating",
+      "latency_sec": 20.026,
+      "port": 8791
+    }
+  },
+  "tier2_cuda_sage_boot": {
+    "ok": true,
+    "mode": "REASONER_CUDA",
+    "startup_sec": 8.01,
+    "port": 8792
+  },
+  "tier2_cuda_sage_reply": {
+    "ok": true,
+    "text": "Okay, so I need to figure out why XOR binding in (Z_2)^10240 is an exact Hamming isometry. Hmm, let me start by recalling what XOR binding is. From what I remember, XOR binding is a method used in coding theory where each codeword is formed by taking the XOR of some basis vectors. In this case, the space is (Z_2)^10240,",
+    "latency_sec": 2.42,
+    "port": 8792
+  },
+  "tier2_auto_cpu_failover_boot": {
+    "ok": true,
+    "mode": "CODER_CPU",
+    "startup_sec": 8.51,
+    "port": 8792
+  },
+  "tier2_auto_cpu_failover_reply": {
+    "ok": true,
+    "text": "```python\nmajority = lambda a, b, c: (a & b) | (b & c) | (c & a)\n```",
+    "latency_sec": 11.689,
+    "port": 8792
+  },
+  "tier4_colab_pro_plus_audit": {
+    "available": false,
+    "reason": "colab.exe not found"
+  },
+  "tier5_blackout_survival": {
+    "routed_tier": "T5_CPU_SYMBOLIC",
+    "rust_tensegrity_kernel": {
+      "ok": true,
+      "elapsed_sec": 0.3775,
+      "stdout_tail": [
+        " [2] Multi-Core Execution & Memory-Bus Traffic (1024 tokens, 24 threads):",
+        "     Classical Von Neumann   :   5355.5 tok/s | Bus Traffic = 24061.00 MiB",
+        "     DAS-TensegrityOS Kernel :  13079.4 tok/s | Bus Traffic = 678.62 MiB",
+        "     Bus Bandwidth Reduction : 35.46x LESS memory traffic!",
+        "     End-to-End CPU Speedup  : 2.44x FASTER throughput (Metabolic Skip = 39.9%)!",
+        "=================================================================="
+      ]
+    },
+    "hdc_10240_verified": true
+  },
+  "strictly_positive_throughput_all_stages": true,
+  "zero_oom_all_stages": true,
+  "timeline": [
+    {
+      "elapsed_sec": 3.05,
+      "stage": "0_BASELINE_PROBE",
+      "active_tier": "T5_CPU_SYMBOLIC",
+      "throughput_index": 1.0,
+      "gpu_vram_used_mib": 1722.0,
+      "gpu_vram_free_mib": 14340.0,
+      "gpu_temp_c": 35.0,
+      "detail": "Initial 6-tier homeostasis snapshot"
+    },
+    {
+      "elapsed_sec": 38.76,
+      "stage": "1_TIER1_56GIB_OR_PREEMPT",
+      "active_tier": "T1_QWEN4_35B",
+      "throughput_index": 1.45,
+      "gpu_vram_used_mib": 1710.0,
+      "gpu_vram_free_mib": 14352.0,
+      "gpu_temp_c": 35.0,
+      "detail": "Tier-1 launched=True"
+    },
+    {
+      "elapsed_sec": 55.31,
+      "stage": "2_TIER2_7B_CUDA_ACTIVE",
+      "active_tier": "T2_SAGES_7B",
+      "throughput_index": 1.35,
+      "gpu_vram_used_mib": 8244.0,
+      "gpu_vram_free_mib": 7818.0,
+      "gpu_temp_c": 42.0,
+      "detail": "DeepSeek-R1-7B CUDA latency=2.42s"
+    },
+    {
+      "elapsed_sec": 64.34,
+      "stage": "3_TIER3_VRAM_SATURATION",
+      "active_tier": "T3_LOCAL_CUDA",
+      "throughput_index": 1.25,
+      "gpu_vram_used_mib": 13079.0,
+      "gpu_vram_free_mib": 2983.0,
+      "gpu_temp_c": 36.0,
+      "detail": "Tier-3 CUDA training reserved >10 GiB VRAM"
+    },
+    {
+      "elapsed_sec": 90.63,
+      "stage": "4_TIER2_AUTO_CPU_FAILOVER",
+      "active_tier": "T2_SAGES_7B",
+      "throughput_index": 1.15,
+      "gpu_vram_used_mib": 13077.0,
+      "gpu_vram_free_mib": 2985.0,
+      "gpu_temp_c": 35.0,
+      "detail": "Auto mode=CODER_CPU (0 MB extra VRAM!)"
+    },
+    {
+      "elapsed_sec": 97.57,
+      "stage": "5_TOTAL_GPU_CLOUD_BLACKOUT_T5_ANCHOR",
+      "active_tier": "T5_CPU_SYMBOLIC",
+      "throughput_index": 1.0,
+      "gpu_vram_used_mib": 1927.0,
+      "gpu_vram_free_mib": 14135.0,
+      "gpu_temp_c": 35.0,
+      "detail": "Tier-5 active=True, Rust OS ok=True"
+    }
+  ],
+  "figure": "paper/figures/node4_resource_failover_stress.pdf"
+}

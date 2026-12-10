@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -37,11 +38,15 @@ from das_vital.resource_governor import ResourceHomeostasisGovernor
 
 def probe_colab_tier4_safe() -> dict:
     """Audit Google Colab Pro+ CCU balance & verify zero leaked active sessions (`0.00/hr`)."""
-    candidates = [
-        Path(sys.executable).parent / "Scripts" / "colab.exe",
-        Path.home() / "AppData" / "Local" / "Programs" / "Python" / "Python310" / "Scripts" / "colab.exe",
-    ]
-    colab_exe = next((c for c in candidates if c.exists()), None)
+    which_p = shutil.which("colab") or shutil.which("colab.exe")
+    candidates = [Path(which_p)] if which_p else []
+    appdata = os.environ.get("APPDATA", "")
+    localappdata = os.environ.get("LOCALAPPDATA", "")
+    if appdata:
+        candidates.append(Path(appdata) / "Python" / "Python310" / "Scripts" / "colab.exe")
+    if localappdata:
+        candidates.append(Path(localappdata) / "Programs" / "Python" / "Python310" / "Scripts" / "colab.exe")
+    colab_exe = next((c for c in candidates if c and c.exists()), None)
     if colab_exe is None:
         return {"available": False, "reason": "colab.exe not found"}
     u = subprocess.run([str(colab_exe), "usage"], capture_output=True, text=True, timeout=25, encoding="utf-8", errors="replace")
@@ -63,7 +68,7 @@ def probe_tier1_qwen4_35b_burst(gov: ResourceHomeostasisGovernor) -> dict:
     hw = gov.probe_hardware()
     if not exe.exists() or not model_dir.exists():
         return {"launched": False, "reason": "qwen4-hyperstream binary or model shards not found"}
-    if hw.get("gpu_vram_free_mib", 0.0) < 11200.0 or hw.get("ram_free_gib", 0.0) < 16.0:
+    if hw.get("gpu_vram_free_mib", 0.0) < 9500.0 or hw.get("ram_free_gib", 0.0) < 14.0:
         # Genuine resource exhaustion detection -> trigger automatic Tier-1 -> Tier-2 failover!
         target = gov.trigger_exhaustion(
             "T1_QWEN4_35B",
@@ -77,10 +82,18 @@ def probe_tier1_qwen4_35b_burst(gov: ResourceHomeostasisGovernor) -> dict:
             "hardware_at_check": hw,
         }
 
-    # Enough free VRAM + RAM -> boot live 56.07 GiB Qwen4-35B-A3B-FP8 on port 8791 (avoid port collision)!
+    # Enough free VRAM + RAM -> boot live 56.07 GiB Qwen4-35B-A3B-FP8 on port 8791!
     port = 8791
     proc = subprocess.Popen(
-        [str(exe), "--model-dir", str(model_dir), "--port", str(port)],
+        [
+            str(exe),
+            "--model-dir",
+            str(model_dir),
+            "--bind",
+            f"127.0.0.1:{port}",
+            "--vram-expert-mb",
+            "5800",
+        ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -120,6 +133,7 @@ def probe_tier1_qwen4_35b_burst(gov: ResourceHomeostasisGovernor) -> dict:
                 proc.kill()
             except Exception:
                 pass
+        time.sleep(2.5)
 
 
 def main() -> None:
@@ -168,6 +182,7 @@ def main() -> None:
             record_tick("2_TIER2_7B_CUDA_ACTIVE", 1.35, "T2_SAGES_7B", f"DeepSeek-R1-7B CUDA latency={s2_reply.get('latency_sec')}s")
         finally:
             gov.stop_sage_7b_server()
+            time.sleep(2.5)
 
     # Stage 3: Simulate Heavy Tier-3 CUDA VRAM Reservation -> Force Tier-2 `Qwen2.5-Coder-7B` into `--cpu` 0-VRAM Failover!
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -176,7 +191,8 @@ def main() -> None:
         free_mib = gov.probe_hardware().get("gpu_vram_free_mib", 0.0)
         reserve_mib = max(0, int(free_mib - 3200))  # Leave < 3.2 GiB free VRAM -> below 5.6 GiB GGUF CUDA threshold!
         if reserve_mib > 512:
-            vram_ballast = torch.empty((reserve_mib, 1024, 256), dtype=torch.float32, device="cuda")
+            vram_ballast = torch.zeros((reserve_mib, 1024, 256), dtype=torch.float32, device="cuda")
+            torch.cuda.synchronize()
     record_tick("3_TIER3_VRAM_SATURATION", 1.25, "T3_LOCAL_CUDA", "Tier-3 CUDA training reserved >10 GiB VRAM")
 
     # Now launch Tier-2 `Coder-7B` — Governor MUST automatically detect `< 5600 MiB` free VRAM and switch to `--cpu`!
@@ -260,7 +276,7 @@ def main() -> None:
         "strictly_positive_throughput_all_stages": all(r["throughput_index"] > 0 for r in timeline),
         "zero_oom_all_stages": all(r["gpu_vram_used_mib"] <= 16100 for r in timeline),
         "timeline": timeline,
-        "figure": str(fig_path),
+        "figure": "paper/figures/node4_resource_failover_stress.pdf",
     }
     out_json = REPO_ROOT / "results" / "node4_failover_stress_report.json"
     out_json.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

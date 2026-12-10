@@ -165,9 +165,10 @@ class ResourceHomeostasisGovernor:
         return hw
 
     @staticmethod
-    def _http_alive(url: str, timeout: float = 1.2) -> bool:
+    def _http_alive(url: str, timeout: float = 1.5) -> bool:
         try:
-            with urllib.request.urlopen(url, timeout=timeout) as resp:
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(url, timeout=timeout) as resp:
                 return resp.status == 200
         except Exception:
             return False
@@ -376,7 +377,8 @@ class ResourceHomeostasisGovernor:
             headers={"Content-Type": "application/json"},
         )
         t0 = time.perf_counter()
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=90) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         dt = time.perf_counter() - t0
         txt = body["choices"][0]["message"]["content"]
