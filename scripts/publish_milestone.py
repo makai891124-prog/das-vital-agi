@@ -91,7 +91,15 @@ def ensure_github_repo(repo_name: str, description: str) -> str:
 
 
 def git_run(repo_dir: Path, args: list[str]) -> subprocess.CompletedProcess:
-    cmd = ["git", "-c", f"safe.directory={repo_dir.as_posix()}", "-C", str(repo_dir)] + args
+    cmd = [
+        "git",
+        "-c",
+        f"safe.directory={repo_dir.as_posix()}",
+        "-c",
+        "http.sslBackend=openssl",
+        "-C",
+        str(repo_dir),
+    ] + args
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
