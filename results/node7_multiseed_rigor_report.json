@@ -1,0 +1,230 @@
+{
+  "milestone": "NODE_7_MULTISEED_REPRODUCIBILITY_AND_NFL_AUDIT",
+  "elapsed_sec": 4495.22,
+  "btec_5seed_order4_parity": {
+    "runs": [
+      {
+        "seed": 101,
+        "fixed_wire_acc": 0.6787,
+        "progressive_routed_acc": 1.0
+      },
+      {
+        "seed": 202,
+        "fixed_wire_acc": 0.8799,
+        "progressive_routed_acc": 1.0
+      },
+      {
+        "seed": 303,
+        "fixed_wire_acc": 0.7832,
+        "progressive_routed_acc": 1.0
+      },
+      {
+        "seed": 404,
+        "fixed_wire_acc": 0.9121,
+        "progressive_routed_acc": 1.0
+      },
+      {
+        "seed": 505,
+        "fixed_wire_acc": 0.958,
+        "progressive_routed_acc": 0.5293
+      }
+    ],
+    "fixed_mean_std": [
+      0.8424,
+      0.0999
+    ],
+    "progressive_mean_std": [
+      0.9059,
+      0.1883
+    ]
+  },
+  "btec_5seed_carry2_tree": {
+    "runs": [
+      {
+        "seed": 101,
+        "fixed_wire_acc": 0.9961,
+        "progressive_routed_acc": 0.9102
+      },
+      {
+        "seed": 202,
+        "fixed_wire_acc": 1.0,
+        "progressive_routed_acc": 0.9824
+      },
+      {
+        "seed": 303,
+        "fixed_wire_acc": 0.958,
+        "progressive_routed_acc": 1.0
+      },
+      {
+        "seed": 404,
+        "fixed_wire_acc": 1.0,
+        "progressive_routed_acc": 0.9023
+      },
+      {
+        "seed": 505,
+        "fixed_wire_acc": 1.0,
+        "progressive_routed_acc": 0.9639
+      }
+    ],
+    "fixed_mean_std": [
+      0.9908,
+      0.0165
+    ],
+    "progressive_mean_std": [
+      0.9518,
+      0.039
+    ]
+  },
+  "wakesleep_5seed_audit": {
+    "per_seed": [
+      {
+        "seed": 101,
+        "initial_anchor_ppl": 934.95,
+        "vital_post_sleep_anchor_ppl": 341.062,
+        "vital_wt103_test_ppl": 320.081,
+        "naive_eternal_wake_anchor_ppl": 29521.26,
+        "post_sleep_fast_energy": 10.0
+      },
+      {
+        "seed": 202,
+        "initial_anchor_ppl": 932.35,
+        "vital_post_sleep_anchor_ppl": 336.734,
+        "vital_wt103_test_ppl": 310.555,
+        "naive_eternal_wake_anchor_ppl": 36623.7,
+        "post_sleep_fast_energy": 10.0
+      },
+      {
+        "seed": 303,
+        "initial_anchor_ppl": 957.61,
+        "vital_post_sleep_anchor_ppl": 356.955,
+        "vital_wt103_test_ppl": 332.249,
+        "naive_eternal_wake_anchor_ppl": 45989.33,
+        "post_sleep_fast_energy": 10.0
+      },
+      {
+        "seed": 404,
+        "initial_anchor_ppl": 947.36,
+        "vital_post_sleep_anchor_ppl": 344.029,
+        "vital_wt103_test_ppl": 311.544,
+        "naive_eternal_wake_anchor_ppl": 29717.15,
+        "post_sleep_fast_energy": 10.0
+      },
+      {
+        "seed": 505,
+        "initial_anchor_ppl": 937.69,
+        "vital_post_sleep_anchor_ppl": 337.046,
+        "vital_wt103_test_ppl": 298.554,
+        "naive_eternal_wake_anchor_ppl": 30079.8,
+        "post_sleep_fast_energy": 10.0
+      }
+    ],
+    "vital_anchor_mean_ppl": 343.17,
+    "vital_anchor_std_ppl": 7.4,
+    "vital_test_mean_ppl": 314.6,
+    "vital_test_std_ppl": 11.18,
+    "naive_anchor_mean_ppl": 34386.25,
+    "wins_over_static_and_naive": "5/5"
+  },
+  "nfl_honest_abstention_audit": {
+    "threshold": 0.8,
+    "total_cases": 10,
+    "epistemic_accuracy": 1.0,
+    "cases": [
+      {
+        "case": "sparse_xor2",
+        "kind": "STRUCTURED",
+        "walsh_entropy": 0.0,
+        "top4_spectral_mass": 1.0,
+        "decision": "LEARN_VERIFIED_STRUCTURE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sparse_parity4",
+        "kind": "STRUCTURED",
+        "walsh_entropy": 0.0,
+        "top4_spectral_mass": 1.0,
+        "decision": "LEARN_VERIFIED_STRUCTURE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sparse_maj3",
+        "kind": "STRUCTURED",
+        "walsh_entropy": 0.2,
+        "top4_spectral_mass": 1.0,
+        "decision": "LEARN_VERIFIED_STRUCTURE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sparse_mux",
+        "kind": "STRUCTURED",
+        "walsh_entropy": 0.2,
+        "top4_spectral_mass": 1.0,
+        "decision": "LEARN_VERIFIED_STRUCTURE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sparse_and_xor",
+        "kind": "STRUCTURED",
+        "walsh_entropy": 0.4,
+        "top4_spectral_mass": 0.25,
+        "decision": "LEARN_VERIFIED_STRUCTURE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sha256_random_fn_0",
+        "kind": "NFL_UNIFORM_NOISE",
+        "walsh_entropy": 0.8961,
+        "top4_spectral_mass": 0.033,
+        "decision": "ABSTAIN_NFL_NOISE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sha256_random_fn_1",
+        "kind": "NFL_UNIFORM_NOISE",
+        "walsh_entropy": 0.8876,
+        "top4_spectral_mass": 0.0457,
+        "decision": "ABSTAIN_NFL_NOISE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sha256_random_fn_2",
+        "kind": "NFL_UNIFORM_NOISE",
+        "walsh_entropy": 0.89,
+        "top4_spectral_mass": 0.0481,
+        "decision": "ABSTAIN_NFL_NOISE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sha256_random_fn_3",
+        "kind": "NFL_UNIFORM_NOISE",
+        "walsh_entropy": 0.8915,
+        "top4_spectral_mass": 0.0514,
+        "decision": "ABSTAIN_NFL_NOISE",
+        "correct_epistemic_action": true
+      },
+      {
+        "case": "sha256_random_fn_4",
+        "kind": "NFL_UNIFORM_NOISE",
+        "walsh_entropy": 0.8924,
+        "top4_spectral_mass": 0.0429,
+        "decision": "ABSTAIN_NFL_NOISE",
+        "correct_epistemic_action": true
+      }
+    ]
+  },
+  "multi_sage_council_critique": {
+    "reasoner_critique": {
+      "ok": true,
+      "text": "Okay, so I need to audit our local AGI organism honestly in three bullet points. The user is asking why discrete syndrome projection and sleep down-scaling do not bypass computational complexity cliffs like BQP or NFL random noise.\n\nHmm, let me break this down. First, I should understand what discrete syndrome projection and sleep down-scaling are. From what I remember, discrete syndrome projection is a method used in quantum computing to reduce the number of qubits needed for certain algorithms. It does this by projecting the problem onto a discrete set of states, which can simplify the computation.\n\nSleep down-scaling, on the other hand, is a technique used to manage computational resources during sleep, which is a period when the system is not actively processing tasks.",
+      "latency_sec": 3.606,
+      "port": 8793
+    },
+    "coder_invariant_check": {
+      "ok": true,
+      "text": "```python\nassert all((e + g) // 2 <= budget for e in range(20) for g in range(20) for budget in [10])\n```",
+      "latency_sec": 1.089,
+      "port": 8793
+    }
+  },
+  "figure": "paper/figures/node7_multiseed_and_nfl_abstention.pdf"
+}
