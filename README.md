@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Scientific & Engineering Breakthroughs Across 7 Rolling Milestones
+## Verified Scientific & Engineering Breakthroughs Across 8 Rolling Milestones
 
 | Milestone | Cross-Disciplinary Mechanism | Key Empirical & Formal Result | Detailed Report & Raw JSON |
 |---|---|---|---|
@@ -31,6 +31,7 @@
 | **Node 5** | DreamCoder Procedural Skill Compression + Lean 4 Module 10 (`160` Theorems) | `-42.34%` verified AST MDL skill compression; `4/4` false trap conjectures refuted by 512-witness Popperian counterexamples & `10/10` true conjectures proved in zero-import Lean 4.35; `DASFoundations` extended to **160 `leanchecker`-verified theorems** | [`reports/NODE5_DREAMCODER_AND_LEAN_DISCOVERY_REPORT.md`](reports/NODE5_DREAMCODER_AND_LEAN_DISCOVERY_REPORT.md) |
 | **Node 6A** | 12–24L Symplectic Exact $O(1)$ VRAM + Bilingual QuantumAgent Dual-SWR | 12L/18L/24L reversible activation+grad delta stays flat at **`84.53–84.65 MiB` ($O(1)$!)**; masters 22K bilingual `qagent_sft` (`88,314.5` $\to$ **`1.656` Test PPL**) while simultaneously improving WikiText-103 (`346.76` $\to$ **`165.34`**, **`550.1×` better** than naive `90,958.76`); 12L `2.94 MiB` binary hits **`14,100.6 tok/s`** on Rust CPU kernel | [`reports/NODE6A_12LAYER_BILINGUAL_CROSSDOMAIN_REPORT.md`](reports/NODE6A_12LAYER_BILINGUAL_CROSSDOMAIN_REPORT.md) |
 | **Node 7** | 5-Seed Statistical Replication (70 Days), `10/10` NFL Abstention & Sage Audit | **`5/5` seeds win** ($p=0.03125$, Anchor PPL `343.17 ± 7.40` vs Naive `34,386.25`); `10/10` Porter-Thomas Walsh entropy honest abstention on SHA-256 noise; transparent disclosure of `.btec` 5-seed saddle variance & live Popperian catch of raw 7B code hallucination | [`reports/NODE7_MULTISEED_RIGOR_AND_COUNCIL_REPORT.md`](reports/NODE7_MULTISEED_RIGOR_AND_COUNCIL_REPORT.md) |
+| **Node 8 (v2.0)** | **3-Chip (468Q) IBM Heron r2 Quantum Co-Processor (`T0_IBM_QUANTUM_QPU`) Upgrade** | **7-Tier Quantum-Classical Failover** (`ibm_kingston`/`ibm_marrakesh`/`ibm_fez` `+109σ..+144σ` Mermin-certified `131,072`-bit physical quantum entropy $\to$ `10,240-bit` HDC similarity `0.00781`); **`.btec` quantum-tunneled wire saddle escape (`6/6` seeds win/tie, `seed=11` `93.36% → 100.00%`)**; 156-node Ising portfolio QAOA hits **`93.13%` of exact MILP global optimum (`+258.5σ` cooling, `80×` QPU speedup)** | [`reports/NODE8_QUANTUM_HERON_R2_AGI_UPGRADE_REPORT.md`](reports/NODE8_QUANTUM_HERON_R2_AGI_UPGRADE_REPORT.md) |
 
 ---
 

@@ -21,6 +21,7 @@ from das_vital.hdc_associative_cortex import (
     hdc_permute,
 )
 from das_vital.lean_conjecture_scientist import AutonomousLeanConjectureScientist
+from das_vital.quantum_coprocessor import QuantumCoProcessor
 from das_vital.resource_governor import ResourceHomeostasisGovernor
 from das_vital.rolling_goal_scheduler import InfiniteRollingGoalScheduler
 
@@ -50,14 +51,25 @@ class TestDASVitalInvariants(unittest.TestCase):
 
     def test_resource_governor_liveness_under_total_exhaustion(self) -> None:
         gov = ResourceHomeostasisGovernor()
-        # Exhaust T1, T2, T3, T4 simultaneously -> must still route cleanly to T5_CPU_SYMBOLIC!
-        for tid in ("T1_QWEN4_35B", "T2_SAGES_7B", "T3_LOCAL_CUDA", "T4_COLAB_CLOUD"):
+        # Exhaust T0, T1, T2, T3, T4 simultaneously -> must still route cleanly to T5_CPU_SYMBOLIC!
+        for tid in ("T0_IBM_QUANTUM_QPU", "T1_QWEN4_35B", "T2_SAGES_7B", "T3_LOCAL_CUDA", "T4_COLAB_CLOUD"):
             gov.trigger_exhaustion(tid, reason="Unit test synthetic exhaustion", cooldown_sec=60)
+        r_qpu = gov.route_workload("QUANTUM_COMBINATORIAL_BURST")
         r_reason = gov.route_workload("FRONTIER_REASONING")
         r_train = gov.route_workload("PLASTIC_TRAINING", required_vram_mib=8000.0)
+        self.assertEqual(r_qpu["selected_tier"], "T5_CPU_SYMBOLIC")
         self.assertEqual(r_reason["selected_tier"], "T5_CPU_SYMBOLIC")
         self.assertEqual(r_train["selected_tier"], "T5_CPU_SYMBOLIC")
         self.assertTrue(gov.snapshot()["liveness_invariant_holds"])
+
+    def test_quantum_coprocessor_7tier_and_hdc_orthogonality(self) -> None:
+        gov = ResourceHomeostasisGovernor()
+        r_active = gov.route_workload("QUANTUM_COMBINATORIAL_BURST")
+        self.assertEqual(r_active["selected_tier"], "T0_IBM_QUANTUM_QPU")
+        qpu = QuantumCoProcessor(REPO_ROOT)
+        audit = qpu.audit_quantum_hdc_orthogonality(n_vectors=64)
+        self.assertEqual(audit["dimension_bits"], 10240)
+        self.assertLess(audit["mean_abs_pairwise_similarity"], 0.025)
 
     def test_btec_zero_float_xor_synthesis(self) -> None:
         rng = np.random.default_rng(7)

@@ -36,6 +36,7 @@ if str(WORKSPACE_ROOT / "DAS-AGI") not in sys.path:
 from das_vital.btec_circuit_evolver import BTECCircuitEvolutionLab
 from das_vital.hdc_associative_cortex import KanervaAssociativeCortex
 from das_vital.lean_conjecture_scientist import AutonomousLeanConjectureScientist
+from das_vital.quantum_coprocessor import QuantumCoProcessor
 from das_vital.resource_governor import ResourceHomeostasisGovernor
 from das_vital.rolling_goal_scheduler import InfiniteRollingGoalScheduler, RollingResearchGoal
 from das_vital.wake_sleep_consolidation import WakeSleepTernaryConsolidator
@@ -54,6 +55,7 @@ class DASVitalOrganism:
         self.results_dir.mkdir(parents=True, exist_ok=True)
 
         self.governor = ResourceHomeostasisGovernor(WORKSPACE_ROOT)
+        self.quantum_qpu = QuantumCoProcessor(REPO_ROOT)
         self.hdc = KanervaAssociativeCortex(max_episodes=8192)
         self.btec_lab = BTECCircuitEvolutionLab(WORKSPACE_ROOT, self.results_dir / "btec_circuits")
         self.wake_sleep = WakeSleepTernaryConsolidator(WORKSPACE_ROOT, self.state_dir, self.hdc)
@@ -133,6 +135,7 @@ class DASVitalOrganism:
             hidden_gates=[96, 96],
             group=16,
             steps=650,
+            quantum_coprocessor=self.quantum_qpu,
         )
         # Index synthesized circuit rule into 10,240-bit Kanerva HDC cortex!
         ep_id = self.hdc.store_episode(

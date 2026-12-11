@@ -224,6 +224,8 @@ class BTECCircuitEvolutionLab:
         steps: int = 700,
         device: str | None = None,
         learnable_wires: bool = True,
+        seed: int = 137,
+        quantum_coprocessor: Any | None = None,
     ) -> dict[str, Any]:
         """Train differentiable Boolean gates, hard-collapse to `.btec`, verify 0-float bit-exactness!"""
         dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -237,7 +239,7 @@ class BTECCircuitEvolutionLab:
             hidden_gates=hidden,
             classes=2,
             group=group,
-            seed=137,
+            seed=seed,
             learnable_wires=learnable_wires,
         ).to(dev)
         opt = torch.optim.AdamW(net.parameters(), lr=0.05, weight_decay=1e-4)
@@ -271,6 +273,16 @@ class BTECCircuitEvolutionLab:
         if best_state is not None:
             net.load_state_dict(best_state)
         net.eval()
+
+        quantum_tunnel_info = None
+        if quantum_coprocessor is not None:
+            with torch.no_grad():
+                pre_acc = float((net(tx, hard=True).argmax(dim=-1) == ty).float().mean().item())
+            if pre_acc < 0.9999:
+                quantum_tunnel_info = quantum_coprocessor.quantum_tunnel_escape_btec_saddle(
+                    net, tx, ty, n_tunnel_proposals=32
+                )
+
         with torch.no_grad():
             soft_acc = float((net(vx, hard=False).argmax(dim=-1) == vy).float().mean().item())
             hard_preds_torch = net(vx, hard=True).argmax(dim=-1).cpu().numpy()
@@ -313,5 +325,6 @@ class BTECCircuitEvolutionLab:
             "torch_vs_btec_vm_bit_exact": torch_vs_vm_exact,
             "gate_histogram": gate_hist,
             "decompiled_dnf_preview": dnf_rule,
+            "quantum_tunnel_escape": quantum_tunnel_info,
             "elapsed_sec": round(elapsed, 3),
         }

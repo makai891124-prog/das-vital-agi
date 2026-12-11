@@ -48,6 +48,13 @@ class ResourceHomeostasisGovernor:
         self.thermal_throttle_c = 82
 
         self.tiers: dict[str, TierCooldownState] = {
+            "T0_IBM_QUANTUM_QPU": TierCooldownState(
+                tier_id="T0_IBM_QUANTUM_QPU",
+                name="IBM 156Q Heron r2 Quantum QPU Triad (ibm_kingston / ibm_marrakesh / ibm_fez)",
+                status="READY",
+                typical_cooldown_sec=86400,
+                failover_target="T5_CPU_SYMBOLIC",
+            ),
             "T1_QWEN4_35B": TierCooldownState(
                 tier_id="T1_QWEN4_35B",
                 name="Qwen4-35B-A3B-FP8 (56.07 GiB + Rank-32 TTT :8789)",
@@ -256,6 +263,13 @@ class ResourceHomeostasisGovernor:
             else:
                 chosen = "T5_CPU_SYMBOLIC"
                 mode = "CPU_SPECTRAL_AND_HDC_CONSOLIDATION"
+        elif workload_kind == "QUANTUM_COMBINATORIAL_BURST":
+            if self.tiers["T0_IBM_QUANTUM_QPU"].status not in ("COOLDOWN", "PREEMPTED"):
+                chosen = "T0_IBM_QUANTUM_QPU"
+                mode = "IBM_HERON_R2_156Q_NATIVE_CZ_AND_CERTIFIED_ENTROPY"
+            else:
+                chosen = "T5_CPU_SYMBOLIC"
+                mode = "DAS_SYMPLECTIC_AG_AND_TENSEGRITY_FALLBACK"
         else:
             chosen = "T5_CPU_SYMBOLIC"
             mode = "CPU_24T_HDC_BTEC_LEAN4"
