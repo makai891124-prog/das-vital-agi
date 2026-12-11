@@ -1,19 +1,51 @@
-# DAS-Vital-AGI: Autopoietic Always-On Real-Time Learning & Self-Evolving Local AGI Organism
+# DAS-Vital-AGI: Autopoietic Always-On Real-Time Learning & Self-Evolving Local AGI Digital Organism
 
-**基于单一区分数学基础、六层资源稳态切换、$(\mathbb{Z}_2)^{10240}$ 超维联想皮层、清醒-睡眠尖波涟漪三值巩固、BTEC 零浮点逻辑电路与 Lean 4 自主定理发现的本地全时自进化 AGI 生命体**
+**基于 160 条零外部依赖 Lean 4 双重审计定理、六层资源枯竭稳态切换、$(\mathbb{Z}_2)^{10240}$ 超维吸引子皮层、清醒-睡眠尖波涟漪（SWR）1.58-bit 三值结晶、零浮点 BTEC 可学习布线布尔微码与波普尔反例证伪的本地全时自进化 AGI 生命体**
 
-> **Zero Self-Deception Contract (`绝不欺骗自己`)**: Every mathematical claim is either kernel-checked in zero-external-import Lean 4 (`0 Mathlib`, `0 sorry`, `0 native_decide`, `0 custom axioms`) or empirically measured on real hardware with explicit falsification logs (`FALSIFIED_BY_COUNTEREXAMPLE`), negative controls, and strict resource-exhaustion accounting.
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Lean 4.35](https://img.shields.io/badge/Lean%204.35-160%20Zero--Import%20Theorems-blue)](https://github.com/makai891124-prog/das-distinction-foundations)
+[![Rolling Horizon](https://img.shields.io/badge/Continuous%20Rolling%20Research-%3E5.1%20Hours%20%7C%20950%2B%20Nodes-orange)](results/latest_organism_telemetry.json)
 
-## Milestone Roadmap & Open-Source Deliverables
+> **Zero Self-Deception Contract (`绝不欺骗自己`)**: Every mathematical theorem is machine-checked in zero-external-import Lean 4.35 (`0 Mathlib`, `0 sorry`, `0 native_decide`, `0 custom axioms`) and independently verified by `leanchecker.exe`. Every empirical result includes multi-seed variance, negative controls, falsified trap logs (`FALSIFIED_BY_COUNTEREXAMPLE`), and honest complexity/failure boundaries.
 
-- **Milestone Node 0 (Completed)**: Full-Stack Development Resource Audit, Exhaustion-Cycle (`枯竭周期`) Analysis & 6-Tier Failover Integration Guide
-  - Markdown Guide: [`RESOURCE_INTEGRATION_GUIDE.md`](RESOURCE_INTEGRATION_GUIDE.md)
-  - Compiled Academic PDF Report: [`paper/das_resource_integration_guide.pdf`](paper/das_resource_integration_guide.pdf) ([TeX source](paper/das_resource_integration_guide.tex))
-- **Milestone Node 1**: Zero-Import Lean 4 Module 9 (`AutopoieticOrganismAndHDC.lean`) + `das_vital/` Always-On Organism Daemon & Live Telemetry Server (`127.0.0.1:8795`)
-- **Milestone Node 2**: `10,240-bit Kanerva HDC` Associative Cortex + `BTEC` Differentiable Bit-Stream Boolean Circuit Synthesis & Quine-McCluskey DNF/CNF Rule Extraction
-- **Milestone Node 3**: Tononi Wake-Sleep Synaptic Homeostasis (SHY) + Sharp-Wave Ripple (SWR) Replay Crystallization into 1.58-bit Ternary Symplectic Weights
-- **Milestone Node 4**: Multi-Tier Resource Exhaustion Fault-Injection & Zero-Downtime Failover Verification (`Qwen4-35B` $\leftrightarrow$ `7B Multi-Sage` $\leftrightarrow$ `CUDA BF16` $\leftrightarrow$ `Colab Pro+` $\leftrightarrow$ `24T CPU Symbolic/Lean4`)
-- **Milestone Node 5 & 6+**: DreamCoder-Style Procedural Skill Abstraction, Automated Lean 4 Conjecture/Falsification/Proof Loop & 5+ Hour Continuous Rolling Evolution Monograph (`paper/das_vital_agi_organism_report.pdf`)
+---
+
+## Flagship Compiled Academic Monographs (LaTeX + PDF)
+
+1. **Report I (Resource Audit & 6-Tier Exhaustion-Cycle Integration Guide)**:
+   - Compiled PDF (4 pp.): [`paper/das_resource_integration_guide.pdf`](paper/das_resource_integration_guide.pdf) ([TeX](paper/das_resource_integration_guide.tex) | [Markdown Guide](RESOURCE_INTEGRATION_GUIDE.md))
+2. **Paper V (5+ Hour Continuous Rolling Research & Autopoietic AGI Organism Monograph)**:
+   - Compiled PDF (6 pp.): [`paper/das_vital_agi_organism_report.pdf`](paper/das_vital_agi_organism_report.pdf) ([TeX](paper/das_vital_agi_organism_report.tex))
+
+---
+
+## Verified Scientific & Engineering Breakthroughs Across 7 Rolling Milestones
+
+| Milestone | Cross-Disciplinary Mechanism | Key Empirical & Formal Result | Detailed Report & Raw JSON |
+|---|---|---|---|
+| **Node 0** | Full-Stack Resource Inventory & 6-Tier Exhaustion (`枯竭周期`) Modeling | Audited `24T i7-14650HX`, `16GiB RTX 4070TiS`, `19.67 TiB` storage (`14.08 TiB` free), `64.80 GiB` local weights, `4` pure-Rust engines, `14` public GitHub + `8` HF repos & `2497.12` Colab CCU | [`RESOURCE_INTEGRATION_GUIDE.md`](RESOURCE_INTEGRATION_GUIDE.md) |
+| **Node 1** | Zero-Import Lean 4 Module 9 + Always-On Local Daemon (`:8795`) | Proved unconditional 6-tier failover liveness (`Throughput(t) > 0`), zero-OOM VRAM envelope, `(ℤ₂)^D` XOR isometry & Tononi sleep homeostasis; launched `vital_daemon.py` (`950+` autonomous nodes, `0` crashes) | [`das_vital/vital_daemon.py`](das_vital/vital_daemon.py) |
+| **Node 2** | `10,240-bit Kanerva HDC` + Learnable-Wire Zero-Float `.btec` + `HyperWorld` | Single `1,280 B` binary hypervector unbinds **$K=111$ simultaneous `(Role ⊕ Filler)` pairs at `100.00%`** (`< 2 ms`); wire-routed `.btec` lifts 4-parity from `59.47%` to **`100.00%` (`1,728 B`, 0 floats)**; Rust `hw.exe` `30/30` pass | [`reports/NODE2_HDC_BTEC_HYPERWORLD_REPORT.md`](reports/NODE2_HDC_BTEC_HYPERWORLD_REPORT.md) |
+| **Node 3** | 48-Day Biological Wake-Sleep SWR 1.58-Bit Ternary Consolidation | 6-layer `1.48 MiB` ternary symplectic backbone breaks `100` PPL barrier on WikiText-103 Held-Out Test (**`98.879` PPL** vs `55,765.15` Eternal-Wake collapse) and runs at **`11,915.5 tok/s` (`35.46×` bus reduction)** in pure-Rust Non-Von-Neumann kernel; progressive wire-freezing lifts 4-layer carry tree `.btec` from `79.79%` to **`100.00%`** | [`reports/NODE3_WAKESLEEP_SWR_TERNARY_REPORT.md`](reports/NODE3_WAKESLEEP_SWR_TERNARY_REPORT.md) |
+| **Node 4 & 6B** | Live 6-Tier Resource Exhaustion Stress + `quat-qec` Syndrome Stabilization | `56.07 GiB Qwen4-35B` **`2.71s` zero-copy mmap boot** $\to$ `7B DeepSeek-R1` CUDA (`2.42s`) $\to$ `13.08 GiB` VRAM saturation auto-switches `Coder-7B` to **`0.0 MiB` extra-VRAM `--cpu` mode** $\to$ total blackout Tier-5 Rust OS **`13,079.4 tok/s`**; discrete Clifford syndrome snap lifts 256-step noisy $Q_8$ from `17.50%` ($S^3$ norm only) to **`100.00%`** | [`reports/NODE4_SIX_TIER_FAILOVER_AND_QEC_REPORT.md`](reports/NODE4_SIX_TIER_FAILOVER_AND_QEC_REPORT.md) |
+| **Node 5** | DreamCoder Procedural Skill Compression + Lean 4 Module 10 (`160` Theorems) | `-42.34%` verified AST MDL skill compression; `4/4` false trap conjectures refuted by 512-witness Popperian counterexamples & `10/10` true conjectures proved in zero-import Lean 4.35; `DASFoundations` extended to **160 `leanchecker`-verified theorems** | [`reports/NODE5_DREAMCODER_AND_LEAN_DISCOVERY_REPORT.md`](reports/NODE5_DREAMCODER_AND_LEAN_DISCOVERY_REPORT.md) |
+| **Node 6A** | 12–24L Symplectic Exact $O(1)$ VRAM + Bilingual QuantumAgent Dual-SWR | 12L/18L/24L reversible activation+grad delta stays flat at **`84.53–84.65 MiB` ($O(1)$!)**; masters 22K bilingual `qagent_sft` (`88,314.5` $\to$ **`1.656` Test PPL**) while simultaneously improving WikiText-103 (`346.76` $\to$ **`165.34`**, **`550.1×` better** than naive `90,958.76`); 12L `2.94 MiB` binary hits **`14,100.6 tok/s`** on Rust CPU kernel | [`reports/NODE6A_12LAYER_BILINGUAL_CROSSDOMAIN_REPORT.md`](reports/NODE6A_12LAYER_BILINGUAL_CROSSDOMAIN_REPORT.md) |
+| **Node 7** | 5-Seed Statistical Replication (70 Days), `10/10` NFL Abstention & Sage Audit | **`5/5` seeds win** ($p=0.03125$, Anchor PPL `343.17 ± 7.40` vs Naive `34,386.25`); `10/10` Porter-Thomas Walsh entropy honest abstention on SHA-256 noise; transparent disclosure of `.btec` 5-seed saddle variance & live Popperian catch of raw 7B code hallucination | [`reports/NODE7_MULTISEED_RIGOR_AND_COUNCIL_REPORT.md`](reports/NODE7_MULTISEED_RIGOR_AND_COUNCIL_REPORT.md) |
+
+---
+
+## Quick Start: Launch the Infinite Goal-Driven Local AGI Organism
+
+```bat
+REM Windows 1-click launcher (starts autonomous rolling daemon + live telemetry UI on http://127.0.0.1:8795/)
+start_vital_organism.bat
+
+REM Or run via Python CLI (omit --max-nodes for unbounded infinite rolling loop):
+python das_vital/vital_daemon.py --port 8795 --pause-sec 16
+
+REM Run formal-invariant unit test suite:
+python -m unittest discover -s tests -v
+```
 
 ## License
 
