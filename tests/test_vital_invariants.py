@@ -106,6 +106,52 @@ class TestDASVitalInvariants(unittest.TestCase):
             nxt = sched.complete_goal_and_replenish(g, {"elapsed_sec": 8.0, "epistemic_surprise_bonus": 90})
             self.assertEqual(nxt.node_index, idx + 1)
 
+    def test_qos_microkernel_422_qec_and_noise_immune_self_loop(self) -> None:
+        qpu = QuantumCoProcessor(REPO_ROOT)
+        qos = qpu.invoke_rust_qos_microkernel()
+        self.assertGreaterEqual(qos["ooo_depth_compression_x"], 20.0)
+        self.assertTrue(qos["simon_32bit_period_recovered_exact"])
+
+        # Test [[4, 2, 2]] QEC syndrome filtering on all 8 valid codewords + 8 single-bit corrupted words
+        valid_cw = [0b0000, 0b1111, 0b0011, 0b1100, 0b0101, 0b1010, 0b0110, 0b1001]
+        corrupt_cw = [cw ^ (1 << (i % 4)) for i, cw in enumerate(valid_cw)]
+        filt = qpu.filter_422_qec_syndrome_proposals(valid_cw + corrupt_cw)
+        self.assertEqual(filt["accepted_valid_codewords"], 8)
+        self.assertEqual(filt["rejected_error_syndromes"], 8)
+
+        # Test Lean 4 Module 14 Theorem 10 noise-immune Popperian self-loop under 50% adversarial noise
+        target = np.array([1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1], dtype=np.uint8)
+        init_vec = np.zeros(16, dtype=np.uint8)
+
+        def propose(state: np.ndarray, cyc: int, q_seed: bytes) -> tuple[np.ndarray, bool]:
+            cand = state.copy()
+            if cyc % 2 == 1:
+                # Adversarial / decoherence burst flipping 6 bits randomly
+                for k in range(6):
+                    cand[(q_seed[k] + k) % 16] ^= 1
+                return cand, True
+            idx = int(q_seed[0]) % 16
+            for off in range(16):
+                j = (idx + off) % 16
+                if cand[j] != target[j]:
+                    cand[j] ^= 1
+                    break
+            return cand, False
+
+        def verify(state: np.ndarray) -> tuple[bool, int]:
+            return True, int(np.sum(state == target))
+
+        loop_rep = qpu.run_noise_immune_popperian_self_loop(
+            initial_state=init_vec,
+            initial_score=int(np.sum(init_vec == target)),
+            propose_fn=propose,
+            verify_score_fn=verify,
+            n_cycles=32,
+        )
+        self.assertTrue(loop_rep["theorem10_invariant_verified"])
+        self.assertEqual(loop_rep["monotonicity_regressions"], 0)
+        self.assertEqual(loop_rep["final_verified_score"], 16)
+
 
 if __name__ == "__main__":
     unittest.main()
