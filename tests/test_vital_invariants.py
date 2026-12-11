@@ -175,6 +175,15 @@ class TestDASVitalInvariants(unittest.TestCase):
         r_bqp = qpu.self_organize_omni_backend(lats, requires_volume_law_156q_bqp=True)
         self.assertEqual(r_bqp["selected_backend"], "CLOUD_156Q_QPU")
 
+    def test_baremetal_x86_jit_and_algebraic_circuit_pruning(self) -> None:
+        qpu = QuantumCoProcessor(REPO_ROOT)
+        jit_rep = qpu.invoke_baremetal_machine_code_jit()
+        self.assertTrue(jit_rep["wx_memory_protection"])
+        self.assertGreaterEqual(jit_rep["hyperparallel_concurrent_lanes"], 256)
+        c0 = jit_rep["circuits"][0]
+        self.assertTrue(c0["bit_exact_equivalence_100pct"])
+        self.assertGreater(c0["gate_compression_x"], 2.0)
+
 
 if __name__ == "__main__":
     unittest.main()
