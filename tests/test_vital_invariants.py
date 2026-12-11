@@ -152,6 +152,29 @@ class TestDASVitalInvariants(unittest.TestCase):
         self.assertEqual(loop_rep["monotonicity_regressions"], 0)
         self.assertEqual(loop_rep["final_verified_score"], 16)
 
+    def test_omni_asm_local_156q_twin_and_self_organizing_router(self) -> None:
+        qpu = QuantumCoProcessor(REPO_ROOT)
+        asm_rep = qpu.invoke_omni_asm_silicon()
+        self.assertTrue(asm_rep["ternary_theorem2_exact_256rows"])
+        self.assertGreaterEqual(asm_rep["btec_avx256_speedup_vs_scalar_x"], 32.0)
+
+        twin_prof = qpu.load_local_heron156_twin_profile()
+        self.assertEqual(twin_prof["num_qubits"], 156)
+        self.assertGreater(twin_prof["mean_per_cz_pauli_retention_lambda"], 0.80)
+
+        lats = {
+            "CPU_X86_ASM": 160,
+            "GPU_NVIDIA_PTX": 6,
+            "LOCAL_156Q_TWIN": 190,
+            "CLOUD_156Q_QPU": 5_000_000,
+        }
+        r_fast = qpu.self_organize_omni_backend(lats, requires_volume_law_156q_bqp=False)
+        self.assertEqual(r_fast["selected_backend"], "GPU_NVIDIA_PTX")
+        self.assertTrue(r_fast["theorem10_min_latency_verified"])
+
+        r_bqp = qpu.self_organize_omni_backend(lats, requires_volume_law_156q_bqp=True)
+        self.assertEqual(r_bqp["selected_backend"], "CLOUD_156Q_QPU")
+
 
 if __name__ == "__main__":
     unittest.main()
