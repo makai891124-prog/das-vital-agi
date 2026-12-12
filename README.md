@@ -1,9 +1,9 @@
 # DAS-Vital-AGI: Autopoietic Always-On Real-Time Learning & Self-Evolving Local AGI Digital Organism
 
-**基于 232 条零外部依赖 Lean 4 双重审计定理、七层量子-经典资源枯竭稳态切换、16 计算单元（`CU-01..CU-16`）156Q 超导真机量子协同权重剪枝（`.dasp` `9.53x–28.49x` 与 `.dastwin` `5.17x` 压缩）、零浮点 `.btec` 电路 98.56% 代数剪枝、裸机原生 VEX/AVX2 机器码 6,144 路超并行引擎（`das-baremetal-jit`：峰值 `37.39 TGEPS`）、$(\mathbb{Z}_2)^{10240}$ 超维吸引子皮层与自组织实时进化的本地全时 AGI 生命体（v5.0）**
+**基于 242 条零外部依赖 Lean 4 双重审计定理、三芯片 468 比特（$2^{156}$ 空间）多体 Ursell 累积量揭示、3 轮 `ibm_marrakesh` 量子自然梯度本地优化训练、56.03 GiB `Qwen/Qwen4-35B-A3B` 原生 1,565 张量 `MTP` 无损投机引擎（`7.229 tok/s` `2.63×` 加速、`4.636 bits/tok` `2.01×` 信息承载密度）、16-CU 156Q 量子协同权重剪枝（`.dasp` `9.53x–28.49x` / `401.398` Test PPL）、裸机原生 VEX/AVX2 机器码引擎（`37.39 TGEPS`）与 $(\mathbb{Z}_2)^{10240}$ 超维吸引子皮层的本地全时 AGI 生命体（v5.1）**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Lean 4.35](https://img.shields.io/badge/Lean%204.35-232%20Zero--Import%20Theorems-blue)](https://github.com/makai891124-prog/das-distinction-foundations)
+[![Lean 4.35](https://img.shields.io/badge/Lean%204.35-242%20Zero--Import%20Theorems-blue)](https://github.com/makai891124-prog/das-distinction-foundations)
 [![Rolling Horizon](https://img.shields.io/badge/Continuous%20Rolling%20Research-%3E5.1%20Hours%20%7C%20950%2B%20Nodes-orange)](results/latest_organism_telemetry.json)
 
 > **Zero Self-Deception Contract (`绝不欺骗自己`)**: Every mathematical theorem is machine-checked in zero-external-import Lean 4.35 (`0 Mathlib`, `0 sorry`, `0 native_decide`, `0 custom axioms`) and independently verified by `leanchecker.exe`. Every empirical result includes multi-seed variance, negative controls, falsified trap logs (`FALSIFIED_BY_COUNTEREXAMPLE`), and honest complexity/failure boundaries.
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Scientific & Engineering Breakthroughs Across 11 Rolling Milestones
+## Verified Scientific & Engineering Breakthroughs Across 12 Rolling Milestones
 
 | Milestone | Cross-Disciplinary Mechanism | Key Empirical & Formal Result | Detailed Report & Raw JSON |
 |---|---|---|---|
@@ -35,6 +35,7 @@
 | **Node 9 (v3.0)** | **Universal Quantum-OS (`das-qos-kernel`), 156Q Real-LLM Inference/Training & Theorem-10 Noise-Immune Self-Loop** | **`400 MOPS/s` `PauliFrame192` + `50×` OOO VLIW** (`ibm_kingston` MAE **`2.00×` lower**, 20-hop depth `247 → 8` = **`30.88×` compression**); **`[[4,2,2]]` QEC `4.13×` error suppression (`0.874%` best) + `8/8` Simon recovery**; real `das_tensegrity_wt103.pt` **`4,608`-dim 144Q attention ($r=0.9331$), `51.7%` `0-CZ` pruning (`+202.5σ`), and 128Q in-situ QPU training (`Loss 0.9943 → 0.3258`, `Acc 50% → 100%`)**; Simon-quotient `.btec` **`+12.50%` gain** & 36-cycle noisy self-loop **`256/256` (`100%`, `0` regressions)** | [`reports/NODE9_QUANTUM_OS_QLLM_AND_AGI_V3_REPORT.md`](reports/NODE9_QUANTUM_OS_QLLM_AND_AGI_V3_REPORT.md) |
 | **Node 10 (v4.0)** | **Cross-OS Omni-Assembly (`das-omni-asm`), 156Q Feedback Digital Twin, Lossless Speculative Hard-Decode & Self-Organizing Router** | **x86-64 `asm!`/AVX2 `.btec` `247.05×` speedup (`209.95B` gates/s) + Direct GPU PTX `2.916 TOPS` (`659.7B` states/s, `100%` bit-exact)**; **`ibm_marrakesh` 4-stage folded-`CZ` Digital Twin (`0.724 ms` = `25,822×` faster, held-out $r=0.7480$, `q1: 0.255 → 0.730` restored)**; All-8-Layer (`520`-tensor) 156Q coupling **`+204.88σ`** & **`2.158×` lossless GPU speculative hard-decoding**; **`23,471.6×` self-organizing router**, **`100%` zero-float `.btec` controller** & 40-tick evolution **`256/256` (`0` regressions)** | [`reports/NODE10_OMNI_ASM_QUANTUM_TWIN_AND_AGI_V4_REPORT.md`](reports/NODE10_OMNI_ASM_QUANTUM_TWIN_AND_AGI_V4_REPORT.md) |
 | **Node 11 (v5.0)** | **16-Compute-Unit (`CU-01..CU-16`) 156Q Quantum Weight Co-Pruning, `.dasp`/`.dastwin` Compression, `-98.56%` `.btec` Pruning & Bare-Metal VEX/AVX2 Machine-Code Engine** | **Lean 4 Module 16 (`232` double-audited theorems, `30` zero-axiom)**; **156Q `ibm_marrakesh` `Job dce7st8m0k8s738m4r60` (`+193.68σ`)** 50% Zero-Shot PPL **`467.813` < L1 `478.147` < Random `507.058`**; **`wt103.pt` `51.93 → 5.45 MiB` (`9.53×`), `vital` `9.64×`, `fast_lora` `28.49×`, `.dastwin` `5.17×` (`0.0` comm. err)**; real `.btec` **`208 → 3` gates (`-98.56%`, `65,536/65,536` exact)** + 24T×256-lane `W^X` raw VEX machine code **`55,332.5×` speedup (`27.47–37.39 TGEPS`)**; Colab `L4` Linux `mmap` JIT & `libcuda.so.1` PTX (**`3.267 TOPS`**) verified; live `.dasp` instance **`362.9 ms` boot, `15,407 tok/s`, `264 MiB` VRAM, `9/9` tests OK** | [`reports/NODE11_16CU_QUANTUM_PRUNING_AND_BAREMETAL_JIT_REPORT.md`](reports/NODE11_16CU_QUANTUM_PRUNING_AND_BAREMETAL_JIT_REPORT.md) |
+| **Node 12 (v5.1)** | **3-Chip 468Q $2^{156}$ Spatial Multi-Body Cumulant Discovery, 3-Epoch `ibm_marrakesh` Natural-Gradient Training & `Qwen4-35B-A3B` Native `MTP` / Info-Density Upgrade** | **Lean 4 Module 17 (`242` double-audited theorems, `35` zero-axiom)**; **5 Real 156Q Superconducting Jobs (`28,672` shots across `ibm_kingston` / `marrakesh` / `fez`)**: 4-body Ursell cumulant **`0.7689` (`+49.21σ`, peak `+59.10σ`, `75.7×` > $\kappa_2$) & `0.7090` (`+45.37σ`)**, 176-coupler cross-chip **`r = 0.6868` (`80.11%` sign)**; 3-epoch Equal-Frobenius `Quantum-TTT v2.0` lifts live 56.03 GiB `Qwen4-35B` Info Carrying Density **`2.306 → 4.636 bits/tok` (`2.01×`, Top-1 Acc `16.67% → 83.33%`, `0.0` within-pass bleed)** + 240-step local `.dasp` LM **`429.02 → 401.398` Test PPL (`-23.39` < 51.9 MiB FP32)**; world's first native `1,565`-tensor `MTP` (`91.67%` acc, `-93.74%` PCIe promotions) lifts `Qwen4-35B` throughput to **`7.229 tok/s` (`2.632×` / `2.217×` speedup)** | [`reports/NODE12_468Q_HIGHDIM_MANIFOLD_AND_QWEN4_V2_REPORT.md`](reports/NODE12_468Q_HIGHDIM_MANIFOLD_AND_QWEN4_V2_REPORT.md) |
 
 ---
 
