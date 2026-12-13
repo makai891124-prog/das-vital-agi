@@ -1,12 +1,12 @@
 {
   "organism": "DAS-Vital-AGI v1.0 (Autopoietic Local Digital Organism)",
   "started_iso": "2026-12-11T03:27:02.578268+08:00",
-  "uptime_sec": 16814.9,
-  "uptime_hours": 4.671,
+  "uptime_sec": 112025.9,
+  "uptime_hours": 31.118,
   "phase1_target_hours": 5.0,
-  "phase1_progress_pct": 93.42,
-  "current_active_goal": "NODE_0961_LEAN4_POPPERIAN_DISCOVERY",
-  "hdc_episodes_stored": 405,
+  "phase1_progress_pct": 100.0,
+  "current_active_goal": "NODE_6421_HDC_BTEC_COEVOLUTION",
+  "hdc_episodes_stored": 2720,
   "metrics": {
     "hdc_verification": {
       "dimension_bits": 10240,
@@ -18,12 +18,12 @@
       "miller_7slot_unbind_accuracy": "7/7",
       "all_passed": true
     },
-    "btec_circuits_synthesized": 404,
+    "btec_circuits_synthesized": 2719,
     "wake_sleep_cycles": 2,
     "lean_theorems_discovered": 4,
     "lean_conjectures_falsified": 2,
     "failover_drills_passed": 1,
-    "nonabelian_rust_checks_passed": 289,
+    "nonabelian_rust_checks_passed": 1930,
     "last_wake_sleep": {
       "cycle": 2,
       "hdc_episode_id": 2,
@@ -43,20 +43,20 @@
     }
   },
   "scheduler": {
-    "completed_node_count": 960,
+    "completed_node_count": 6420,
     "domain_visits": {
-      "HDC_BTEC_COEVOLUTION": 404,
+      "HDC_BTEC_COEVOLUTION": 2719,
       "WAKESLEEP_SWR_CONSOLIDATION": 1,
       "RESOURCE_FAILOVER_STRESS": 1,
-      "LEAN4_POPPERIAN_DISCOVERY": 265,
-      "NONABELIAN_HYPERWORLD_COGNITION": 289
+      "LEAN4_POPPERIAN_DISCOVERY": 1769,
+      "NONABELIAN_HYPERWORLD_COGNITION": 1930
     },
     "domain_uncertainty": {
-      "HDC_BTEC_COEVOLUTION": 777,
+      "HDC_BTEC_COEVOLUTION": 893,
       "WAKESLEEP_SWR_CONSOLIDATION": 1200,
       "RESOURCE_FAILOVER_STRESS": 1200,
-      "LEAN4_POPPERIAN_DISCOVERY": 882,
-      "NONABELIAN_HYPERWORLD_COGNITION": 836
+      "LEAN4_POPPERIAN_DISCOVERY": 766,
+      "NONABELIAN_HYPERWORLD_COGNITION": 769
     },
     "domain_cost": {
       "HDC_BTEC_COEVOLUTION": 8,
@@ -66,79 +66,105 @@
       "NONABELIAN_HYPERWORLD_COGNITION": 8
     },
     "next_queued_goal": {
-      "node_index": 961,
-      "goal_id": "NODE_0961_LEAN4_POPPERIAN_DISCOVERY",
-      "domain": "LEAN4_POPPERIAN_DISCOVERY",
-      "title": "[Cycle 266] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
-      "epistemic_uncertainty_int": 883,
+      "node_index": 6421,
+      "goal_id": "NODE_6421_HDC_BTEC_COEVOLUTION",
+      "domain": "HDC_BTEC_COEVOLUTION",
+      "title": "[Cycle 2720] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+      "epistemic_uncertainty_int": 893,
       "levin_compute_cost_int": 8,
       "required_workload_kind": "SYMBOLIC",
       "params": {
-        "visit_round": 266,
-        "scheduled_at": 1796947637.5100677
+        "visit_round": 2720,
+        "scheduled_at": 1797042848.473998
       }
     },
     "recent_completed": [
       {
-        "node_index": 951,
-        "goal_id": "NODE_0951_HDC_BTEC_COEVOLUTION",
+        "node_index": 6411,
+        "goal_id": "NODE_6411_HDC_BTEC_COEVOLUTION",
         "domain": "HDC_BTEC_COEVOLUTION",
-        "title": "[Cycle 400] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
-        "priority_ratio": 110.25,
-        "completed_at": 1796947480.7764244,
+        "title": "[Cycle 2716] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+        "priority_ratio": 107.125,
+        "completed_at": 1797042677.6019475,
         "outcome_summary": {
           "btec_result": {
-            "task_name": "das_order2_xor_r400",
+            "task_name": "das_order2_xor_r2716",
             "device": "cuda",
             "input_bits": 16,
             "n_frames_64bit": 224,
-            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order2_xor_r400.btec",
+            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order2_xor_r2716.btec",
             "btec_size_bytes": 1856,
-            "soft_test_acc": 0.8125,
-            "hard_collapsed_test_acc": 0.7715,
-            "zero_float_vm_test_acc": 0.7715,
+            "soft_test_acc": 0.791,
+            "hard_collapsed_test_acc": 0.7422,
+            "zero_float_vm_test_acc": 0.7422,
             "torch_vs_btec_vm_bit_exact": true,
             "gate_histogram": {
-              "XOR": 47,
-              "A": 28,
-              "XNOR": 24,
-              "OR": 14,
-              "B": 14,
-              "NOT_A": 10,
+              "XOR": 40,
+              "A": 35,
               "A_AND_NOT_B": 14,
-              "FALSE": 6,
-              "AND": 6,
-              "NOT_A_AND_B": 14,
-              "NAND": 12,
-              "A_OR_NOT_B": 11,
-              "NOT_B": 10,
-              "NOT_A_OR_B": 7,
-              "NOR": 4,
-              "TRUE": 3
+              "OR": 12,
+              "XNOR": 21,
+              "NAND": 15,
+              "NOT_A": 8,
+              "AND": 9,
+              "NOT_A_OR_B": 11,
+              "NOT_A_AND_B": 12,
+              "A_OR_NOT_B": 14,
+              "NOR": 7,
+              "NOT_B": 8,
+              "TRUE": 4,
+              "FALSE": 5,
+              "B": 9
             },
-            "decompiled_dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3)",
-            "elapsed_sec": 2.402
+            "decompiled_dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & x2 & x3)",
+            "elapsed_sec": 2.416
           },
-          "hdc_episode_id": 401,
-          "hdc_recall_latency_ms": 1.3484,
-          "hdc_top1_similarity": 0.36602,
+          "hdc_episode_id": 2717,
+          "hdc_recall_latency_ms": 9.3187,
+          "hdc_top1_similarity": 0.37363,
           "epistemic_surprise_bonus": 160,
           "routing": {
             "selected_tier": "T5_CPU_SYMBOLIC",
             "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
             "vram_envelope_safe": true
           },
-          "elapsed_sec": 2.47
+          "elapsed_sec": 2.49
         },
-        "next_scheduled_goal_id": "NODE_0952_NONABELIAN_HYPERWORLD_COGNITION"
+        "next_scheduled_goal_id": "NODE_6412_LEAN4_POPPERIAN_DISCOVERY"
       },
       {
-        "node_index": 952,
-        "goal_id": "NODE_0952_NONABELIAN_HYPERWORLD_COGNITION",
+        "node_index": 6412,
+        "goal_id": "NODE_6412_LEAN4_POPPERIAN_DISCOVERY",
+        "domain": "LEAN4_POPPERIAN_DISCOVERY",
+        "title": "[Cycle 1767] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
+        "priority_ratio": 109.25,
+        "completed_at": 1797042693.793786,
+        "outcome_summary": {
+          "lean_discovery": {
+            "evaluated_in_batch": 0,
+            "total_proved": 4,
+            "total_falsified": 2,
+            "remaining_frontier": 0,
+            "results": [],
+            "elapsed_sec": 0.0
+          },
+          "epistemic_surprise_bonus": 75,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 0.07
+        },
+        "next_scheduled_goal_id": "NODE_6413_NONABELIAN_HYPERWORLD_COGNITION"
+      },
+      {
+        "node_index": 6413,
+        "goal_id": "NODE_6413_NONABELIAN_HYPERWORLD_COGNITION",
         "domain": "NONABELIAN_HYPERWORLD_COGNITION",
-        "title": "[Cycle 287] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
-        "priority_ratio": 114.25,
-        "completed_at": 1796947497.3407373,
+        "title": "[Cycle 1928] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
+        "priority_ratio": 113.5,
+        "completed_at": 1797042710.4245248,
         "outcome_summary": {
           "local_agi_cognition": {
             "steps_executed": 3,
@@ -148,7 +174,282 @@
             "ok": true,
             "tail": [
               "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
-              "PASS  e8   0.045s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
+              "PASS  e8   0.049s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
+              "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
+              "",
+              "30 passed, 0 failed, 0.44s"
+            ]
+          },
+          "epistemic_surprise_bonus": 100,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 0.52
+        },
+        "next_scheduled_goal_id": "NODE_6414_HDC_BTEC_COEVOLUTION"
+      },
+      {
+        "node_index": 6414,
+        "goal_id": "NODE_6414_HDC_BTEC_COEVOLUTION",
+        "domain": "HDC_BTEC_COEVOLUTION",
+        "title": "[Cycle 2717] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+        "priority_ratio": 113.375,
+        "completed_at": 1797042729.1072717,
+        "outcome_summary": {
+          "btec_result": {
+            "task_name": "das_mux_carry_r2717",
+            "device": "cuda",
+            "input_bits": 16,
+            "n_frames_64bit": 224,
+            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_mux_carry_r2717.btec",
+            "btec_size_bytes": 1856,
+            "soft_test_acc": 0.8906,
+            "hard_collapsed_test_acc": 0.8809,
+            "zero_float_vm_test_acc": 0.8809,
+            "torch_vs_btec_vm_bit_exact": true,
+            "gate_histogram": {
+              "NOT_A": 27,
+              "XOR": 23,
+              "XNOR": 7,
+              "AND": 8,
+              "OR": 13,
+              "A_OR_NOT_B": 11,
+              "NOT_A_OR_B": 9,
+              "NOR": 10,
+              "A": 35,
+              "FALSE": 14,
+              "NAND": 10,
+              "NOT_A_AND_B": 9,
+              "A_AND_NOT_B": 4,
+              "B": 22,
+              "TRUE": 9,
+              "NOT_B": 13
+            },
+            "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & x3) | (x0 & x1 & x2 & x3)",
+            "elapsed_sec": 2.477
+          },
+          "hdc_episode_id": 2718,
+          "hdc_recall_latency_ms": 9.9153,
+          "hdc_top1_similarity": 0.37187,
+          "epistemic_surprise_bonus": 160,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 2.54
+        },
+        "next_scheduled_goal_id": "NODE_6415_LEAN4_POPPERIAN_DISCOVERY"
+      },
+      {
+        "node_index": 6415,
+        "goal_id": "NODE_6415_LEAN4_POPPERIAN_DISCOVERY",
+        "domain": "LEAN4_POPPERIAN_DISCOVERY",
+        "title": "[Cycle 1768] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
+        "priority_ratio": 104.25,
+        "completed_at": 1797042745.314295,
+        "outcome_summary": {
+          "lean_discovery": {
+            "evaluated_in_batch": 0,
+            "total_proved": 4,
+            "total_falsified": 2,
+            "remaining_frontier": 0,
+            "results": [],
+            "elapsed_sec": 0.0
+          },
+          "epistemic_surprise_bonus": 75,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 0.07
+        },
+        "next_scheduled_goal_id": "NODE_6416_NONABELIAN_HYPERWORLD_COGNITION"
+      },
+      {
+        "node_index": 6416,
+        "goal_id": "NODE_6416_NONABELIAN_HYPERWORLD_COGNITION",
+        "domain": "NONABELIAN_HYPERWORLD_COGNITION",
+        "title": "[Cycle 1929] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
+        "priority_ratio": 110.375,
+        "completed_at": 1797042761.9990127,
+        "outcome_summary": {
+          "local_agi_cognition": {
+            "steps_executed": 3,
+            "sample_reply": "{'success': True, 'confidence': 1.0, 'text': '(10240 / 64) * 8 = 1280.0', 'response': '(10240 / 64) * 8 = 1280.0', 'inpu"
+          },
+          "rust_hyperworld_verify": {
+            "ok": true,
+            "tail": [
+              "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
+              "PASS  e8   0.054s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
+              "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
+              "",
+              "30 passed, 0 failed, 0.42s"
+            ]
+          },
+          "epistemic_surprise_bonus": 100,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 0.54
+        },
+        "next_scheduled_goal_id": "NODE_6417_HDC_BTEC_COEVOLUTION"
+      },
+      {
+        "node_index": 6417,
+        "goal_id": "NODE_6417_HDC_BTEC_COEVOLUTION",
+        "domain": "HDC_BTEC_COEVOLUTION",
+        "title": "[Cycle 2718] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+        "priority_ratio": 117.875,
+        "completed_at": 1797042780.6662278,
+        "outcome_summary": {
+          "btec_result": {
+            "task_name": "das_order3_parity_maj_r2718",
+            "device": "cuda",
+            "input_bits": 16,
+            "n_frames_64bit": 224,
+            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order3_parity_maj_r2718.btec",
+            "btec_size_bytes": 1856,
+            "soft_test_acc": 0.8281,
+            "hard_collapsed_test_acc": 0.8457,
+            "zero_float_vm_test_acc": 0.8457,
+            "torch_vs_btec_vm_bit_exact": true,
+            "gate_histogram": {
+              "OR": 12,
+              "FALSE": 12,
+              "NOT_B": 21,
+              "XNOR": 13,
+              "NOT_A": 16,
+              "NOT_A_OR_B": 10,
+              "XOR": 26,
+              "AND": 5,
+              "A": 45,
+              "NOR": 9,
+              "A_OR_NOT_B": 7,
+              "NAND": 7,
+              "NOT_A_AND_B": 12,
+              "TRUE": 7,
+              "A_AND_NOT_B": 5,
+              "B": 17
+            },
+            "decompiled_dnf_preview": "(~x0 & ~x1 & ~x2 & x3) | (~x0 & ~x1 & x2 & ~x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)",
+            "elapsed_sec": 2.457
+          },
+          "hdc_episode_id": 2719,
+          "hdc_recall_latency_ms": 9.5123,
+          "hdc_top1_similarity": 0.36953,
+          "epistemic_surprise_bonus": 160,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 2.52
+        },
+        "next_scheduled_goal_id": "NODE_6418_HDC_BTEC_COEVOLUTION"
+      },
+      {
+        "node_index": 6418,
+        "goal_id": "NODE_6418_HDC_BTEC_COEVOLUTION",
+        "domain": "HDC_BTEC_COEVOLUTION",
+        "title": "[Cycle 2719] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
+        "priority_ratio": 104.75,
+        "completed_at": 1797042799.6155276,
+        "outcome_summary": {
+          "btec_result": {
+            "task_name": "das_order2_xor_r2719",
+            "device": "cuda",
+            "input_bits": 16,
+            "n_frames_64bit": 224,
+            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order2_xor_r2719.btec",
+            "btec_size_bytes": 1856,
+            "soft_test_acc": 0.6875,
+            "hard_collapsed_test_acc": 0.6719,
+            "zero_float_vm_test_acc": 0.6719,
+            "torch_vs_btec_vm_bit_exact": true,
+            "gate_histogram": {
+              "XOR": 51,
+              "NOT_A_AND_B": 16,
+              "A": 33,
+              "A_AND_NOT_B": 9,
+              "OR": 17,
+              "A_OR_NOT_B": 9,
+              "NOT_A": 10,
+              "NOT_B": 11,
+              "NOT_A_OR_B": 11,
+              "XNOR": 17,
+              "NOR": 5,
+              "NAND": 10,
+              "AND": 7,
+              "FALSE": 4,
+              "B": 11,
+              "TRUE": 3
+            },
+            "decompiled_dnf_preview": "(~x0 & ~x1 & ~x2 & ~x3) | (~x0 & ~x1 & ~x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & x2 & x3)",
+            "elapsed_sec": 2.733
+          },
+          "hdc_episode_id": 2720,
+          "hdc_recall_latency_ms": 9.0082,
+          "hdc_top1_similarity": 0.36797,
+          "epistemic_surprise_bonus": 160,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 2.81
+        },
+        "next_scheduled_goal_id": "NODE_6419_LEAN4_POPPERIAN_DISCOVERY"
+      },
+      {
+        "node_index": 6419,
+        "goal_id": "NODE_6419_LEAN4_POPPERIAN_DISCOVERY",
+        "domain": "LEAN4_POPPERIAN_DISCOVERY",
+        "title": "[Cycle 1769] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
+        "priority_ratio": 108.75,
+        "completed_at": 1797042815.7976148,
+        "outcome_summary": {
+          "lean_discovery": {
+            "evaluated_in_batch": 0,
+            "total_proved": 4,
+            "total_falsified": 2,
+            "remaining_frontier": 0,
+            "results": [],
+            "elapsed_sec": 0.0
+          },
+          "epistemic_surprise_bonus": 75,
+          "routing": {
+            "selected_tier": "T5_CPU_SYMBOLIC",
+            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
+            "vram_envelope_safe": true
+          },
+          "elapsed_sec": 0.05
+        },
+        "next_scheduled_goal_id": "NODE_6420_NONABELIAN_HYPERWORLD_COGNITION"
+      },
+      {
+        "node_index": 6420,
+        "goal_id": "NODE_6420_NONABELIAN_HYPERWORLD_COGNITION",
+        "domain": "NONABELIAN_HYPERWORLD_COGNITION",
+        "title": "[Cycle 1930] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
+        "priority_ratio": 116.25,
+        "completed_at": 1797042832.3889065,
+        "outcome_summary": {
+          "local_agi_cognition": {
+            "steps_executed": 3,
+            "sample_reply": "{'success': True, 'confidence': 1.0, 'text': '(10240 / 64) * 8 = 1280.0', 'response': '(10240 / 64) * 8 = 1280.0', 'inpu"
+          },
+          "rust_hyperworld_verify": {
+            "ok": true,
+            "tail": [
+              "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
+              "PASS  e8   0.046s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
               "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
               "",
               "30 passed, 0 failed, 0.36s"
@@ -160,356 +461,28 @@
             "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
             "vram_envelope_safe": true
           },
-          "elapsed_sec": 0.45
+          "elapsed_sec": 0.46
         },
-        "next_scheduled_goal_id": "NODE_0953_HDC_BTEC_COEVOLUTION"
-      },
-      {
-        "node_index": 953,
-        "goal_id": "NODE_0953_HDC_BTEC_COEVOLUTION",
-        "domain": "HDC_BTEC_COEVOLUTION",
-        "title": "[Cycle 401] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
-        "priority_ratio": 107.5,
-        "completed_at": 1796947516.0551238,
-        "outcome_summary": {
-          "btec_result": {
-            "task_name": "das_mux_carry_r401",
-            "device": "cuda",
-            "input_bits": 16,
-            "n_frames_64bit": 224,
-            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_mux_carry_r401.btec",
-            "btec_size_bytes": 1856,
-            "soft_test_acc": 0.8438,
-            "hard_collapsed_test_acc": 0.8457,
-            "zero_float_vm_test_acc": 0.8457,
-            "torch_vs_btec_vm_bit_exact": true,
-            "gate_histogram": {
-              "NOT_A_OR_B": 8,
-              "XOR": 24,
-              "XNOR": 12,
-              "NOT_A": 24,
-              "A": 41,
-              "OR": 11,
-              "NAND": 17,
-              "TRUE": 8,
-              "FALSE": 10,
-              "NOT_A_AND_B": 10,
-              "B": 24,
-              "A_AND_NOT_B": 6,
-              "AND": 7,
-              "NOT_B": 15,
-              "NOR": 4,
-              "A_OR_NOT_B": 3
-            },
-            "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & ~x3) | (x0 & x1 & ~x2 & x3) | (x0 & x1 & x2 & x3)",
-            "elapsed_sec": 2.504
-          },
-          "hdc_episode_id": 402,
-          "hdc_recall_latency_ms": 1.388,
-          "hdc_top1_similarity": 0.36484,
-          "epistemic_surprise_bonus": 160,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 2.56
-        },
-        "next_scheduled_goal_id": "NODE_0954_LEAN4_POPPERIAN_DISCOVERY"
-      },
-      {
-        "node_index": 954,
-        "goal_id": "NODE_0954_LEAN4_POPPERIAN_DISCOVERY",
-        "domain": "LEAN4_POPPERIAN_DISCOVERY",
-        "title": "[Cycle 264] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
-        "priority_ratio": 112.375,
-        "completed_at": 1796947532.2418525,
-        "outcome_summary": {
-          "lean_discovery": {
-            "evaluated_in_batch": 0,
-            "total_proved": 4,
-            "total_falsified": 2,
-            "remaining_frontier": 0,
-            "results": [],
-            "elapsed_sec": 0.0
-          },
-          "epistemic_surprise_bonus": 75,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 0.04
-        },
-        "next_scheduled_goal_id": "NODE_0955_NONABELIAN_HYPERWORLD_COGNITION"
-      },
-      {
-        "node_index": 955,
-        "goal_id": "NODE_0955_NONABELIAN_HYPERWORLD_COGNITION",
-        "domain": "NONABELIAN_HYPERWORLD_COGNITION",
-        "title": "[Cycle 288] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
-        "priority_ratio": 111.0,
-        "completed_at": 1796947548.8435133,
-        "outcome_summary": {
-          "local_agi_cognition": {
-            "steps_executed": 3,
-            "sample_reply": "{'success': True, 'confidence': 1.0, 'text': '(10240 / 64) * 8 = 1280.0', 'response': '(10240 / 64) * 8 = 1280.0', 'inpu"
-          },
-          "rust_hyperworld_verify": {
-            "ok": true,
-            "tail": [
-              "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
-              "PASS  e8   0.047s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
-              "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
-              "",
-              "30 passed, 0 failed, 0.35s"
-            ]
-          },
-          "epistemic_surprise_bonus": 100,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 0.45
-        },
-        "next_scheduled_goal_id": "NODE_0956_HDC_BTEC_COEVOLUTION"
-      },
-      {
-        "node_index": 956,
-        "goal_id": "NODE_0956_HDC_BTEC_COEVOLUTION",
-        "domain": "HDC_BTEC_COEVOLUTION",
-        "title": "[Cycle 402] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
-        "priority_ratio": 113.625,
-        "completed_at": 1796947567.3482902,
-        "outcome_summary": {
-          "btec_result": {
-            "task_name": "das_order3_parity_maj_r402",
-            "device": "cuda",
-            "input_bits": 16,
-            "n_frames_64bit": 224,
-            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order3_parity_maj_r402.btec",
-            "btec_size_bytes": 1856,
-            "soft_test_acc": 0.6797,
-            "hard_collapsed_test_acc": 0.6719,
-            "zero_float_vm_test_acc": 0.6719,
-            "torch_vs_btec_vm_bit_exact": true,
-            "gate_histogram": {
-              "XNOR": 17,
-              "FALSE": 9,
-              "NAND": 10,
-              "NOT_B": 20,
-              "XOR": 32,
-              "NOT_A": 13,
-              "A_OR_NOT_B": 7,
-              "OR": 10,
-              "AND": 9,
-              "NOT_A_OR_B": 6,
-              "NOT_A_AND_B": 17,
-              "B": 20,
-              "NOR": 4,
-              "A": 33,
-              "TRUE": 4,
-              "A_AND_NOT_B": 13
-            },
-            "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & ~x3) | (~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & ~x3) | (x0 & x1 & ~x2 & x3) | (x0 & x1 & x2 & ~x3) | (x0 & x1 & x2 & x3)",
-            "elapsed_sec": 2.327
-          },
-          "hdc_episode_id": 403,
-          "hdc_recall_latency_ms": 1.2932,
-          "hdc_top1_similarity": 0.38262,
-          "epistemic_surprise_bonus": 160,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 2.39
-        },
-        "next_scheduled_goal_id": "NODE_0957_LEAN4_POPPERIAN_DISCOVERY"
-      },
-      {
-        "node_index": 957,
-        "goal_id": "NODE_0957_LEAN4_POPPERIAN_DISCOVERY",
-        "domain": "LEAN4_POPPERIAN_DISCOVERY",
-        "title": "[Cycle 265] Popperian Counterexample Falsification & Zero-Import Lean 4 Theorem Synthesis",
-        "priority_ratio": 106.5,
-        "completed_at": 1796947583.5451138,
-        "outcome_summary": {
-          "lean_discovery": {
-            "evaluated_in_batch": 0,
-            "total_proved": 4,
-            "total_falsified": 2,
-            "remaining_frontier": 0,
-            "results": [],
-            "elapsed_sec": 0.0
-          },
-          "epistemic_surprise_bonus": 75,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 0.06
-        },
-        "next_scheduled_goal_id": "NODE_0958_HDC_BTEC_COEVOLUTION"
-      },
-      {
-        "node_index": 958,
-        "goal_id": "NODE_0958_HDC_BTEC_COEVOLUTION",
-        "domain": "HDC_BTEC_COEVOLUTION",
-        "title": "[Cycle 403] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
-        "priority_ratio": 109.875,
-        "completed_at": 1796947602.3296728,
-        "outcome_summary": {
-          "btec_result": {
-            "task_name": "das_order2_xor_r403",
-            "device": "cuda",
-            "input_bits": 16,
-            "n_frames_64bit": 224,
-            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_order2_xor_r403.btec",
-            "btec_size_bytes": 1856,
-            "soft_test_acc": 0.8672,
-            "hard_collapsed_test_acc": 0.8203,
-            "zero_float_vm_test_acc": 0.8203,
-            "torch_vs_btec_vm_bit_exact": true,
-            "gate_histogram": {
-              "XOR": 42,
-              "NAND": 9,
-              "A": 29,
-              "NOT_A_OR_B": 13,
-              "NOT_B": 13,
-              "NOT_A": 9,
-              "OR": 16,
-              "XNOR": 20,
-              "NOR": 3,
-              "A_AND_NOT_B": 14,
-              "AND": 10,
-              "FALSE": 8,
-              "NOT_A_AND_B": 14,
-              "B": 10,
-              "A_OR_NOT_B": 12,
-              "TRUE": 2
-            },
-            "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & x3) | (~x0 & x1 & ~x2 & ~x3) | (~x0 & x1 & ~x2 & x3) | (~x0 & x1 & x2 & ~x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & ~x2 & ~x3) | (x0 & ~x1 & ~x2 & x3) | (x0 & ~x1 & x2 & ~x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & x2 & x3)",
-            "elapsed_sec": 2.571
-          },
-          "hdc_episode_id": 404,
-          "hdc_recall_latency_ms": 1.2676,
-          "hdc_top1_similarity": 0.3793,
-          "epistemic_surprise_bonus": 160,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 2.64
-        },
-        "next_scheduled_goal_id": "NODE_0959_NONABELIAN_HYPERWORLD_COGNITION"
-      },
-      {
-        "node_index": 959,
-        "goal_id": "NODE_0959_NONABELIAN_HYPERWORLD_COGNITION",
-        "domain": "NONABELIAN_HYPERWORLD_COGNITION",
-        "title": "[Cycle 289] DAS-AGI 18-Capability Cognitive Loop + Rust HyperWorld Non-Abelian Verification",
-        "priority_ratio": 116.75,
-        "completed_at": 1796947618.8857188,
-        "outcome_summary": {
-          "local_agi_cognition": {
-            "steps_executed": 3,
-            "sample_reply": "{'success': True, 'confidence': 1.0, 'text': '(10240 / 64) * 8 = 1280.0', 'response': '(10240 / 64) * 8 = 1280.0', 'inpu"
-          },
-          "rust_hyperworld_verify": {
-            "ok": true,
-            "tail": [
-              "          sizes L=2..9 [10, 22, 45, 83, 150, 246, 378, 564]; L=30: 884684",
-              "PASS  e8   0.047s  nearest-element search over the L=30 net: mean error 1.2-1.75 deg, float32 equals float64",
-              "          mean error 1.452 deg (Python 1.467); f32/f64 max difference 0.0058 deg",
-              "",
-              "30 passed, 0 failed, 0.35s"
-            ]
-          },
-          "epistemic_surprise_bonus": 100,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 0.43
-        },
-        "next_scheduled_goal_id": "NODE_0960_HDC_BTEC_COEVOLUTION"
-      },
-      {
-        "node_index": 960,
-        "goal_id": "NODE_0960_HDC_BTEC_COEVOLUTION",
-        "domain": "HDC_BTEC_COEVOLUTION",
-        "title": "[Cycle 404] 10,240-bit Kanerva HDC + BTEC Zero-Float Boolean Circuit Synthesis",
-        "priority_ratio": 107.25,
-        "completed_at": 1796947637.5004787,
-        "outcome_summary": {
-          "btec_result": {
-            "task_name": "das_mux_carry_r404",
-            "device": "cuda",
-            "input_bits": 16,
-            "n_frames_64bit": 224,
-            "btec_file": "D:\\manhua\\das-vital-agi\\results\\btec_circuits\\das_mux_carry_r404.btec",
-            "btec_size_bytes": 1856,
-            "soft_test_acc": 0.8613,
-            "hard_collapsed_test_acc": 0.8457,
-            "zero_float_vm_test_acc": 0.8457,
-            "torch_vs_btec_vm_bit_exact": true,
-            "gate_histogram": {
-              "NOT_A": 27,
-              "XOR": 26,
-              "XNOR": 6,
-              "NAND": 11,
-              "A": 31,
-              "OR": 15,
-              "A_AND_NOT_B": 10,
-              "NOT_A_OR_B": 10,
-              "B": 21,
-              "A_OR_NOT_B": 8,
-              "NOT_B": 18,
-              "NOT_A_AND_B": 13,
-              "FALSE": 11,
-              "AND": 6,
-              "TRUE": 8,
-              "NOR": 3
-            },
-            "decompiled_dnf_preview": "(~x0 & ~x1 & x2 & x3) | (~x0 & x1 & x2 & x3) | (x0 & ~x1 & x2 & x3) | (x0 & x1 & ~x2 & x3) | (x0 & x1 & x2 & x3)",
-            "elapsed_sec": 2.438
-          },
-          "hdc_episode_id": 405,
-          "hdc_recall_latency_ms": 1.4177,
-          "hdc_top1_similarity": 0.37129,
-          "epistemic_surprise_bonus": 160,
-          "routing": {
-            "selected_tier": "T5_CPU_SYMBOLIC",
-            "execution_mode": "CPU_24T_HDC_BTEC_LEAN4",
-            "vram_envelope_safe": true
-          },
-          "elapsed_sec": 2.49
-        },
-        "next_scheduled_goal_id": "NODE_0961_LEAN4_POPPERIAN_DISCOVERY"
+        "next_scheduled_goal_id": "NODE_6421_HDC_BTEC_COEVOLUTION"
       }
     ]
   },
   "resource_governor": {
     "hardware": {
-      "timestamp": 1796947637.5100677,
+      "timestamp": 1797042848.473998,
       "cpu_threads": 24,
       "ram_total_gib": 31.64,
-      "ram_free_gib": 21.82,
-      "commit_free_gib": 20.22,
+      "ram_free_gib": 21.87,
+      "commit_free_gib": 14.42,
       "gpu_vram_total_mib": 16376.0,
-      "gpu_vram_used_mib": 1770.0,
-      "gpu_vram_free_mib": 14292.0,
-      "gpu_temp_c": 34.0,
-      "gpu_power_w": 53.81,
-      "gpu_util_pct": 25.0,
+      "gpu_vram_used_mib": 3064.0,
+      "gpu_vram_free_mib": 12998.0,
+      "gpu_temp_c": 35.0,
+      "gpu_power_w": 44.84,
+      "gpu_util_pct": 0.0,
       "free_disk_gib": {
-        "C": 621.02,
-        "D": 3130.46,
+        "C": 619.01,
+        "D": 3122.14,
         "E": 10662.51
       },
       "qwen4_35b_live": false,
@@ -573,7 +546,7 @@
         "cooldown_until_ts": 0.0,
         "typical_cooldown_sec": 0,
         "failover_target": "T5_CPU_SYMBOLIC",
-        "activations": 961,
+        "activations": 6421,
         "exhaustion_events": 0,
         "last_throughput": 0.0
       },
